@@ -2,11 +2,13 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X, Instagram } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import { linktreeUrl } from "@/data/landing-page";
+import { useWhatsAppUrl } from "@/lib/whatsapp";
 import { pixelTrackers } from "@/lib/pixel";
 
 export function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
+    const muestraUrl = useWhatsAppUrl("claseMuestra");
+    const asesorUrl = useWhatsAppUrl("asesor");
 
     return (
         <nav className="fixed top-0 left-0 right-0 z-50 glass-effect border-b border-white/10 shadow-elegant">
@@ -24,17 +26,14 @@ export function Navbar() {
                     </Link>
 
                     <div className="hidden md:flex items-center space-x-3">
-                        <a href={linktreeUrl} target="_blank" rel="noopener noreferrer" onClick={() => pixelTrackers.trackLinktree("navbar")} className="btn-primary px-4 py-2.5 whitespace-nowrap">
-                            Ver Cursos
+                        <a href="#pricing" onClick={() => pixelTrackers.trackCTA("navbar", "Precios")} className="btn-glass px-4 py-2.5 whitespace-nowrap">
+                            Precios
                         </a>
-                        <a href="https://wa.me/5214423643964?text=Hola,%20quisiera%20agendar%20una%20Clase%20Muestra%20gratis" target="_blank" rel="noopener noreferrer" onClick={() => pixelTrackers.trackWhatsApp("navbar", "🎁 Clase Muestra")} className="btn-secondary px-4 py-2.5 whitespace-nowrap">
-                            🎁 Clase Muestra
-                        </a>
-                        <a href="https://www.mercadopago.com.mx/checkout/v1/redirect?preference-id=141039576-ff609d72-4186-4497-b7c2-89d0fa84f7fd" target="_blank" rel="noopener noreferrer" onClick={() => pixelTrackers.trackCTA("navbar", "Pagar MercadoPago")} className="btn-glass px-4 py-2.5 whitespace-nowrap">
-                            Pagar
+                        <a href={muestraUrl} target="_blank" rel="noopener noreferrer" onClick={() => pixelTrackers.trackWhatsApp("navbar", "🎁 Clase Muestra")} className="btn-primary px-4 py-2.5 whitespace-nowrap">
+                            🎁 Clase Muestra Gratis
                         </a>
                         <div className="flex items-center space-x-1 pl-2 border-l border-white/10 ml-1">
-                            <a href="https://wa.me/5214423643964" target="_blank" rel="noopener noreferrer" aria-label="Contáctanos por WhatsApp" onClick={() => pixelTrackers.trackWhatsApp("navbar", "Icon WhatsApp")} className="text-gray-400 hover:text-green-400 transition-all p-2.5 hover:bg-green-500/10 rounded-full">
+                            <a href={asesorUrl} target="_blank" rel="noopener noreferrer" aria-label="Contáctanos por WhatsApp" onClick={() => pixelTrackers.trackWhatsApp("navbar", "Icon WhatsApp")} className="text-gray-400 hover:text-green-400 transition-all p-2.5 hover:bg-green-500/10 rounded-full">
                                 <WhatsAppIcon className="w-5 h-5" />
                             </a>
                             <a href="https://instagram.com/asociacionmexicanadebarberia" target="_blank" rel="noopener noreferrer" aria-label="Visita nuestro Instagram" onClick={() => pixelTrackers.trackCTA("navbar", "Icon Instagram")} className="text-gray-400 hover:text-pink-400 transition-all p-2.5 hover:bg-pink-500/10 rounded-full">
@@ -76,16 +75,16 @@ export function Navbar() {
                         </div>
 
                         <div className="w-full max-w-xs space-y-3">
-                            <a href="https://wa.me/5214423643964?text=Hola,%20quisiera%20agendar%20una%20Clase%20Muestra%20gratis" target="_blank" onClick={() => pixelTrackers.trackWhatsApp("navbar_mobile", "🎁 Clase Muestra")} className="btn-primary w-full h-12 flex items-center justify-center text-lg">
+                            <a href={muestraUrl} target="_blank" rel="noopener noreferrer" onClick={() => pixelTrackers.trackWhatsApp("navbar_mobile", "🎁 Clase Muestra")} className="btn-primary w-full h-12 flex items-center justify-center text-lg">
                                 🎁 Clase Muestra
                             </a>
-                            <a href={linktreeUrl} target="_blank" onClick={() => pixelTrackers.trackLinktree("navbar_mobile")} className="btn-glass w-full h-12 flex items-center justify-center text-base">
-                                📅 Ver Disponibilidad
+                            <a href="#proximos-grupos" onClick={() => { setIsOpen(false); pixelTrackers.trackCTA("navbar_mobile", "Próximos grupos"); }} className="btn-glass w-full h-12 flex items-center justify-center text-base">
+                                📅 Próximos grupos
                             </a>
                         </div>
 
                         <div className="flex space-x-8 pt-2 justify-center">
-                            <a href="https://wa.me/5214423643964" aria-label="WhatsApp" onClick={() => pixelTrackers.trackWhatsApp("navbar_mobile", "Icon WhatsApp")} className="p-3 bg-green-500/10 rounded-full hover:bg-green-500/20 transition-all">
+                            <a href={asesorUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" onClick={() => pixelTrackers.trackWhatsApp("navbar_mobile", "Icon WhatsApp")} className="p-3 bg-green-500/10 rounded-full hover:bg-green-500/20 transition-all">
                                 <WhatsAppIcon className="w-6 h-6 text-green-400" />
                             </a>
                             <a href="https://instagram.com/asociacionmexicanadebarberia" aria-label="Instagram" onClick={() => pixelTrackers.trackCTA("navbar_mobile", "Icon Instagram")} className="p-3 bg-pink-500/10 rounded-full hover:bg-pink-500/20 transition-all">

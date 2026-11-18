@@ -1,4 +1,5 @@
 declare function fbq(...args: unknown[]): void;
+declare function gtag(...args: unknown[]): void;
 
 // Standard Event Names
 export const PIXEL_EVENTS = {
@@ -15,7 +16,6 @@ export const CUSTOM_EVENTS = {
     WHATSAPP_CLICK: "WhatsAppClick",
     PRICING_INTERACTION: "PricingInteraction",
     SEGMENT_SELECTION: "SegmentSelection",
-    LINKTREE_CLICK: "LinktreeClick",
     VIDEO_PLAY: "VideoPlay",
 } as const;
 
@@ -57,40 +57,46 @@ function sendEvent(eventName: string, params: TrackingParams | undefined, isCust
     }
 }
 
+/** Google Analytics 4 (G-LL9V82V3VF). Diferido igual que el Pixel. */
+export function gaEvent(name: string, params?: Record<string, unknown>) {
+    setTimeout(() => {
+        if (typeof gtag !== "undefined") gtag("event", name, params);
+    }, 0);
+}
+
 // Helper Trackers
 export const pixelTrackers = {
     // Lead / WhatsApp
     trackWhatsApp: (location: string, label: string) => {
         trackEvent(PIXEL_EVENTS.LEAD, { location, label, type: "WhatsApp" }, false);
         trackEvent(CUSTOM_EVENTS.WHATSAPP_CLICK, { location, label });
+        gaEvent("generate_lead", { method: "whatsapp", location, label });
     },
 
     // CTAs
     trackCTA: (location: string, label: string) => {
         trackEvent(PIXEL_EVENTS.CONTACT, { location, label }, false);
         trackEvent(CUSTOM_EVENTS.CTA_CLICK, { location, label });
+        gaEvent("cta_click", { location, label });
     },
 
     // Pricing
     trackPricing: (planName: string, modality: string) => {
         trackEvent(PIXEL_EVENTS.SELECT_CONTENT, { plan_name: planName, modality, content_type: "product" }, false);
         trackEvent(CUSTOM_EVENTS.PRICING_INTERACTION, { plan_name: planName, modality });
+        gaEvent("select_plan", { plan_name: planName, modality });
     },
 
     // Segments
     trackSegment: (segmentId: string) => {
         trackEvent(PIXEL_EVENTS.SELECT_CONTENT, { segment_id: segmentId, content_type: "user_segment" }, false);
         trackEvent(CUSTOM_EVENTS.SEGMENT_SELECTION, { segment_id: segmentId });
+        gaEvent("select_content", { content_type: "user_segment", content_id: segmentId });
     },
 
     // Location
     trackLocation: (type: "google_maps" | "address" | "phone") => {
         trackEvent(PIXEL_EVENTS.FIND_LOCATION, { type }, false);
-    },
-
-    // Linktree
-    trackLinktree: (location: string) => {
-        trackEvent(CUSTOM_EVENTS.LINKTREE_CLICK, { location });
     },
 
     // Videos

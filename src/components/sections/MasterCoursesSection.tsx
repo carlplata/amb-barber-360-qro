@@ -1,4 +1,6 @@
-import { masterCourses, linktreeUrl } from "@/data/landing-page";
+import { masterCourses } from "@/data/landing-page";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { pixelTrackers } from "@/lib/pixel";
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
 
 export function MasterCoursesSection() {
@@ -28,7 +30,7 @@ export function MasterCoursesSection() {
                                     </div>
                                     <div className="text-2xl sm:text-4xl mb-2 sm:mb-4">{course.icon}</div>
                                     <h3 className="text-lg sm:text-xl font-bold mb-2 sm:mb-4 font-heading">{course.title}</h3>
-                                    <a href={linktreeUrl} target="_blank" rel="noopener noreferrer" className="mt-auto bg-yellow-400 text-black px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-bold text-sm sm:text-base hover:bg-yellow-300 transition-transform hover:scale-105 block font-heading uppercase shadow-lg shadow-yellow-400/20">
+                                    <a href={buildWhatsAppUrl("master", null, `Me interesa: ${course.title}.`)} target="_blank" rel="noopener noreferrer" onClick={() => pixelTrackers.trackWhatsApp("master_courses", course.title)} className="mt-auto bg-yellow-400 text-black px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-bold text-sm sm:text-base hover:bg-yellow-300 transition-transform hover:scale-105 block font-heading uppercase shadow-lg shadow-yellow-400/20">
                                         Más información
                                     </a>
                                 </div>

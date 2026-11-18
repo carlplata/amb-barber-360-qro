@@ -1,5 +1,5 @@
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import { whatsappBaseUrl } from "@/data/landing-page";
+import { useWhatsAppUrl } from "@/lib/whatsapp";
 import { trackLead } from "@/lib/pixel";
 
 const items = [
@@ -9,6 +9,7 @@ const items = [
 ];
 
 export function ReadyToStartSection() {
+    const url = useWhatsAppUrl("claseMuestra");
     return (
         <section className="py-12 sm:py-16 bg-neutral-950 text-white">
             <div className="max-w-4xl mx-auto px-4 text-center">
@@ -29,7 +30,7 @@ export function ReadyToStartSection() {
                 </div>
 
                 <a
-                    href={`${whatsappBaseUrl}?text=${encodeURIComponent("Hola, quisiera solicitar una Clase Muestra")}`}
+                    href={url}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={trackLead}

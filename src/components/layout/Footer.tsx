@@ -48,11 +48,12 @@ export function Footer() {
                                 </AccordionTrigger>
                                 <AccordionContent>
                                     <ul className="space-y-3 pl-2 pb-4">
-                                        <FooterLink href="#hero">Inicio</FooterLink>
-                                        <FooterLink href="#beneficios">Beneficios</FooterLink>
-                                        <FooterLink href="#cursos">Cursos</FooterLink>
-                                        <FooterLink href="#testimonios">Testimonios</FooterLink>
-                                        <FooterLink href="#faq">Preguntas Frecuentes</FooterLink>
+                                        <FooterLink href="/#hero">Inicio</FooterLink>
+                                        <FooterLink href="/#benefits">Beneficios</FooterLink>
+                                        <FooterLink href="/#pricing">Precios</FooterLink>
+                                        <FooterLink href="/#testimonios">Testimonios</FooterLink>
+                                        <FooterLink href="/#proximos-grupos">Próximos grupos</FooterLink>
+                                        <FooterLink href="/#faq">Preguntas Frecuentes</FooterLink>
                                     </ul>
                                 </AccordionContent>
                             </AccordionItem>
@@ -103,11 +104,12 @@ export function Footer() {
                         <div className="hidden lg:block lg:col-span-2 space-y-6">
                             <h4 className="font-heading font-bold text-lg text-white">Explorar</h4>
                             <ul className="space-y-3">
-                                <FooterLink href="#hero">Inicio</FooterLink>
-                                <FooterLink href="#beneficios">Beneficios</FooterLink>
-                                <FooterLink href="#cursos">Cursos</FooterLink>
-                                <FooterLink href="#testimonios">Testimonios</FooterLink>
-                                <FooterLink href="#faq">Preguntas Frecuentes</FooterLink>
+                                <FooterLink href="/#hero">Inicio</FooterLink>
+                                <FooterLink href="/#benefits">Beneficios</FooterLink>
+                                <FooterLink href="/#pricing">Precios</FooterLink>
+                                <FooterLink href="/#testimonios">Testimonios</FooterLink>
+                                <FooterLink href="/#proximos-grupos">Próximos grupos</FooterLink>
+                                <FooterLink href="/#faq">Preguntas Frecuentes</FooterLink>
                             </ul>
                         </div>
 
@@ -149,6 +151,7 @@ export function Footer() {
                     <p className="text-neutral-600 text-xs">
                         © {currentYear} Asociación Mexicana de Barbería. Todos los derechos reservados.
                     </p>
+                    <a href="/aviso-de-privacidad" className="text-neutral-500 text-xs hover:text-white transition-colors">Aviso de privacidad</a>
                 </div>
             </div>
         </footer>

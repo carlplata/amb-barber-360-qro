@@ -1,12 +1,12 @@
 import { useMemo } from "react";
-import { testimonials } from "@/data/landing-page";
+import { Star } from "lucide-react";
+import { testimonials, googleReviews } from "@/data/landing-page";
+import { useSelectedSegment } from "@/lib/whatsapp";
+import { pixelTrackers } from "@/lib/pixel";
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
 
-interface TestimonialsSectionProps {
-    selectedId?: string | null;
-}
-
-export function TestimonialsSection({ selectedId }: TestimonialsSectionProps) {
+export function TestimonialsSection() {
+    const selectedId = useSelectedSegment();
     const sortedTestimonials = useMemo(() => [...testimonials].sort((a, b) => {
         if (!selectedId) return 0;
         const aMatch = a.segments?.includes(selectedId);
@@ -17,12 +17,27 @@ export function TestimonialsSection({ selectedId }: TestimonialsSectionProps) {
     }), [selectedId]);
 
     return (
-        <section className="py-12 sm:py-20 bg-neutral-950 text-white transition-all duration-500 relative">
+        <section id="testimonios" className="py-12 sm:py-20 bg-neutral-950 text-white transition-all duration-500 relative">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-neutral-900 via-neutral-950 to-neutral-950 opacity-80"></div>
             <div className="max-w-6xl mx-auto px-4 relative z-10">
-                <h2 className="font-heading font-bold text-center mb-10 sm:mb-16 uppercase tracking-wider gradient-text">
+                <h2 className="font-heading font-bold text-center mb-4 uppercase tracking-wider gradient-text">
                     Testimonios: De Principiantes a Profesionales
                 </h2>
+                <a
+                    href={googleReviews.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => pixelTrackers.trackCTA("testimonials", "Reseñas Google")}
+                    className="mx-auto mb-10 sm:mb-14 flex w-fit items-center gap-3 rounded-2xl border border-white/10 bg-neutral-900 px-5 py-3 hover:border-primary/50 transition-colors"
+                >
+                    <span className="text-3xl font-black font-heading text-white">{googleReviews.rating}</span>
+                    <span className="flex flex-col">
+                        <span className="flex text-yellow-400" aria-hidden="true">
+                            {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="w-4 h-4 fill-current" />)}
+                        </span>
+                        <span className="text-xs text-neutral-400">{googleReviews.count} reseñas en Google · Leer reseñas</span>
+                    </span>
+                </a>
                 <Carousel opts={{ align: "start", loop: true }} className="w-full">
                     <CarouselContent className="-ml-4">
                         {sortedTestimonials.map((testimonial, index) => {

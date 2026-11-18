@@ -11,11 +11,27 @@ export const benefits = [
     { icon: "👥", title: "Grupos Pequeños", description: "Atención personalizada (Máx 15 alumnos)" },
 ];
 
-export const pricingOptions = [
-    { title: "Pago por Clase", description: "Paga solo el día que asistes. Sin compromisos.", price: "Precio Base", discount: "", image: "/images/pago-por-clase.webp", plan: "por-clase", popular: false },
-    { title: "Pago Quincenal", description: "Ahorra dinero pagando cada 15 días.", price: "Ahorras 8%", discount: "-8%", image: "/images/pago-quincenal.webp", plan: "quincenal", popular: false },
-    { title: "Pago Mensual", description: "Obtén un mejor precio pagando tu mes por adelantado.", price: "Ahorras 14%", discount: "-14%", image: "/images/pago-mensual.webp", plan: "mensual", popular: false },
-    { title: "Curso Completo", description: "¡La opción más inteligente! Obtén el precio más bajo posible.", price: "Ahorras 20%", discount: "-20%", image: "/images/pago-curso-completo.webp", plan: "curso-completo", popular: true },
+export interface PricePlan {
+    modality: "3 meses" | "6 meses";
+    plan: string;
+    price: number;
+    label: string;
+    detail: string;
+    featured: boolean;
+}
+
+/**
+ * Precios de respaldo. Los precios vigentes se editan en Google Sheets
+ * (pestaña "Precios"); estos solo se usan si la hoja no se puede leer.
+ */
+export const fallbackPrices: PricePlan[] = [
+    { modality: "3 meses", plan: "Por clase", price: 360, label: "", detail: "Pagas solo el día que asistes", featured: false },
+    { modality: "3 meses", plan: "Quincenal", price: 1288, label: "8% de descuento", detail: "", featured: false },
+    { modality: "3 meses", plan: "Mensual", price: 2400, label: "14% de descuento", detail: "", featured: false },
+    { modality: "3 meses", plan: "Contado", price: 10500, label: "20% de descuento", detail: "Incluye inscripción y titulación", featured: true },
+    { modality: "6 meses", plan: "Por clase", price: 360, label: "", detail: "Pagas solo el día que asistes", featured: false },
+    { modality: "6 meses", plan: "Mensual", price: 1200, label: "14% de descuento", detail: "", featured: false },
+    { modality: "6 meses", plan: "Contado", price: 10500, label: "20% de descuento", detail: "Incluye inscripción y titulación", featured: true },
 ];
 
 export const certificates = [
@@ -27,27 +43,14 @@ export const certificates = [
 ];
 
 export const modalities = [
-    { icon: "🚀", title: "3 Meses (Intensivo)", desc: "Dos clases por semana (lunes y miércoles o martes y jueves).", priceImage: "/images/precios-3-meses.jpg" },
-    { icon: "🏆", title: "6 Meses (Sabatino/Dominical)", desc: "Una clase por semana. Ideal para trabajadores y estudiantes.", priceImage: "/images/precios-6-meses.jpg" },
-];
-
-export const learningEnvironment = [
-    { icon: "👨‍🏫", title: "Profesores activos", desc: "Barberos profesionales trabajando en el sector" },
-    { icon: "👥", title: "Grupos pequeños", desc: "Máximo 15 estudiantes por grupo para atención personalizada" },
-    { icon: "💇‍♂️", title: "Práctica real con clientes", desc: "Desde la primera semana trabajas con clientes reales" },
+    { icon: "🚀", title: "3 Meses (Intensivo)", key: "3 meses", desc: "Dos clases por semana (lunes y miércoles o martes y jueves)." },
+    { icon: "🏆", title: "6 Meses (Sabatino/Dominical)", key: "6 meses", desc: "Una clase por semana. Ideal para trabajadores y estudiantes." },
 ];
 
 export const masterCourses = [
     { title: "Colorimetría Masculina", icon: "🎨", image: "/images/colorimetria.webp" },
-    { title: "Corte a Tijera y Textura", icon: "✂️", image: "/images/5c0fe394-6cb2-46cb-80ce-8c0c26f04975.webp" },
+    { title: "Corte a Tijera y Textura", icon: "✂️", image: "/images/master-tijera.webp" },
     { title: "Fades Modernos (Ideal Estilistas)", icon: "🔥", image: "/images/fades.webp" },
-];
-
-export const certificateList = [
-    "Barbicide® (2 certificados)",
-    "AMB",
-    "Carlos Slim",
-    "Amos Academy – Barbering Essentials",
 ];
 
 export const faqs = [
@@ -83,7 +86,7 @@ export const faqs = [
 
 export const testimonials = [
     // Negocio
-    { name: "Juan Zamudio", text: "Busqué la mejor escuela de barbería en Querétaro y AMB superó mis expectativas. Hoy tengo mi propia barbería.", rating: 5, image: "/images/230308-carlos-flores-cs-7a4f1c.webp", role: "Dueño de Barbería (Egresado)", segments: ["negocio"] },
+    { name: "Juan Zamudio", text: "Busqué la mejor escuela de barbería en Querétaro y AMB superó mis expectativas. Hoy tengo mi propia barbería.", rating: 5, image: "/images/segmento-empleo.webp", role: "Dueño de Barbería (Egresado)", segments: ["negocio"] },
     { name: "Carlos M.", text: "La asesoría para abrir mi local fue clave. No solo aprendes a cortar, aprendes a vender. 100% recomendado.", rating: 5, image: "/images/testimonial_entrepreneur_real.webp", role: "Emprendedor", segments: ["negocio"] },
 
     // Empleo / Rápido
@@ -91,11 +94,11 @@ export const testimonials = [
     { name: "Kevin Torres", text: "Terminé el curso y a la semana ya estaba trabajando gracias a su bolsa de trabajo. Excelente ambiente.", rating: 5, image: "/images/testimonial_graduate_real.webp", role: "Egresado AMB", segments: ["empleo"] },
 
     // Estilista
-    { name: "Estefanía Resendiz", text: "Soy estilista y quería especializarme. La técnica que enseñan aquí es de otro nivel.", rating: 5, image: "/images/348s.webp", role: "Estilista y Barbera", segments: ["estilista"] },
+    { name: "Estefanía Resendiz", text: "Soy estilista y quería especializarme. La técnica que enseñan aquí es de otro nivel.", rating: 5, image: "/images/segmento-estilista.webp", role: "Estilista y Barbera", segments: ["estilista"] },
     { name: "Laura G.", text: "Me encantó el curso de perfeccionamiento. Los maestros tienen mucha paciencia y te enseñan trucos que no ves en Youtube.", rating: 5, image: "/images/testimonial_stylist_real.webp", role: "Estilista Profesional", segments: ["estilista"] },
 
     // Senior / Experiencia
-    { name: "Luis Ochoa", text: "Estuve en otras escuelas, pero ninguna te da tanta práctica real. Sin duda, el curso más completo.", rating: 5, image: "/images/location-image-171416640172.webp", role: "Barbero Senior", segments: ["negocio", "empleo", "hobby"] },
+    { name: "Luis Ochoa", text: "Estuve en otras escuelas, pero ninguna te da tanta práctica real. Sin duda, el curso más completo.", rating: 5, image: "/images/testimonio-barbero.webp", role: "Barbero Senior", segments: ["negocio", "empleo", "hobby"] },
 
     // Hijo / Padres
     { name: "Martha López", text: "Inscribí a mi hijo de 14 años y está fascinado con el mundo de la barbería. Es una actividad muy sana y segura para él.", rating: 5, image: "/images/testimonial_mom_real.webp", role: "Madre de Familia", segments: ["hijo", "hobby"] },
@@ -114,7 +117,11 @@ export const galleryImages = [
 ];
 
 // URLs
-export const linktreeUrl = "https://linktr.ee/cursosamb";
+export const googleReviews = {
+    rating: "4.9",
+    count: 59,
+    url: "https://maps.app.goo.gl/XxbPLHfATrTmCkpy9",
+};
 export const googleMapsUrl = "https://maps.app.goo.gl/XxbPLHfATrTmCkpy9";
 
 export const schema = {
@@ -303,8 +310,7 @@ export const userSegments = [
         heroHeadline: "Mejora tu futuro hoy. Tu carrera de Barbero en 3 meses.",
         heroSubheadline: "Accede a mejores oportunidades e ingresos. Bolsa de trabajo garantizada al graduarte.",
         cta: "Agenda Clase Muestra",
-        ctaUrl: "https://wa.me/5214423643964?text=Hola,%20me%20interesa%20trabajar%20rápido%20y%20quisiera%20agendar%20una%20Clase%20Muestra",
-        image: "/images/230308-carlos-flores-cs-7a4f1c.webp"
+        image: "/images/segmento-empleo.webp"
     },
     {
         id: "negocio",
@@ -313,8 +319,7 @@ export const userSegments = [
         heroHeadline: "Lleva tu visión al siguiente nivel. Crea tu propia marca.",
         heroSubheadline: "Fórmate como líder y empresario. 5 certificaciones que dan prestigio a tu futuro negocio.",
         cta: "Agenda Clase Muestra",
-        ctaUrl: "https://wa.me/5214423643964?text=Hola,%20tengo%20plan%20de%20negocio%20y%20quisiera%20agendar%20una%20Clase%20Muestra",
-        image: "/images/348s.webp"
+        image: "/images/segmento-estilista.webp"
     },
     {
         id: "estilista",
@@ -323,7 +328,6 @@ export const userSegments = [
         heroHeadline: "Domina el mercado masculino y expande tus servicios.",
         heroSubheadline: "Ofrece un servicio completo a tus clientes. Aprende Fades, Barba y Navaja con técnica experta.",
         cta: "Agenda Clase Muestra",
-        ctaUrl: "https://wa.me/5214423643964?text=Hola,%20soy%20estilista%20y%20quisiera%20agendar%20una%20Clase%20Muestra%20de%20perfeccionamiento",
         image: "/images/colorimetria.webp"
     },
     {
@@ -333,7 +337,6 @@ export const userSegments = [
         heroHeadline: "Oficio, Disciplina y Un Futuro Seguro.",
         heroSubheadline: "Horarios de Sábados o Domingos ideales para no interferir con la escuela. Un ambiente sano y seguro.",
         cta: "Agenda Clase Muestra",
-        ctaUrl: "https://wa.me/5214423643964?text=Hola,%20quiero%20ver%20el%20ambiente%20para%20mi%20hijo,%20me%20interesa%20una%20Clase%20Muestra",
         image: "/images/segmento-hijo.webp"
     },
     {
@@ -343,7 +346,6 @@ export const userSegments = [
         heroHeadline: "Genera ingresos adicionales a tu ritmo.",
         heroSubheadline: "Aprende Sábados o Domingos sin descuidar tu ocupación actual. Una habilidad rentable de por vida.",
         cta: "Agenda Clase Muestra",
-        ctaUrl: "https://wa.me/5214423643964?text=Hola,%20me%20interesa%20la%20modalidad%20sabatina%20y%20quisiera%20una%20Clase%20Muestra",
         image: "/images/pago-quincenal.webp"
     },
     {
@@ -353,7 +355,6 @@ export const userSegments = [
         heroHeadline: "Aprende una habilidad valiosa para cuidar de los tuyos.",
         heroSubheadline: "Comparte tiempo de calidad y ahorra en familia. Un arte que une y beneficia a tu hogar.",
         cta: "Agenda Clase Muestra",
-        ctaUrl: "https://wa.me/5214423643964?text=Hola,%20me%20interesa%20aprender%20por%20hobby,%20quisiera%20agendar%20una%20Clase%20Muestra",
         image: "/images/galeria-5.webp"
     }
 ];

@@ -1,17 +1,15 @@
-import { startTransition } from "react";
 import { userSegments } from "@/data/landing-page";
 import { pixelTrackers } from "@/lib/pixel";
+import { setSelectedSegment } from "@/lib/whatsapp";
 
 interface UserSegmentsSectionProps {
-    onSelect: (segmentId: string | null) => void;
     selectedId: string | null;
 }
 
-export function UserSegmentsSection({ onSelect, selectedId }: UserSegmentsSectionProps) {
+export function UserSegmentsSection({ selectedId }: UserSegmentsSectionProps) {
     const handleSelect = (id: string) => {
         pixelTrackers.trackSegment(id);
-        // Non-urgent update: lets the browser paint the click before re-rendering the page
-        startTransition(() => onSelect(id));
+        setSelectedSegment(id);
     };
 
     return (

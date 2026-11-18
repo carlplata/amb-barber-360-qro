@@ -1,7 +1,9 @@
-import { linktreeUrl, whatsappBaseUrl } from "@/data/landing-page";
 import { trackLead } from "@/lib/pixel";
+import { useWhatsAppUrl } from "@/lib/whatsapp";
 
 export function InscriptionSection() {
+    const lugarUrl = useWhatsAppUrl("apartarLugar");
+    const muestraUrl = useWhatsAppUrl("claseMuestra");
     return (
         <section id="inscription" className="py-12 sm:py-24 bg-neutral-950 text-white relative overflow-hidden">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(255,193,7,0.05),transparent_50%)]" />
@@ -49,11 +51,11 @@ export function InscriptionSection() {
                     </div>
                 </div>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-4 sm:mb-6">
-                    <a href={linktreeUrl} target="_blank" rel="noopener noreferrer" onClick={trackLead} className="btn-primary px-8 py-4 sm:px-12 sm:py-5 text-lg sm:text-xl shadow-lg hover:shadow-xl transition-all hover:scale-105 w-full sm:w-auto text-center">
+                    <a href={lugarUrl} target="_blank" rel="noopener noreferrer" onClick={trackLead} className="btn-primary px-8 py-4 sm:px-12 sm:py-5 text-lg sm:text-xl shadow-lg hover:shadow-xl transition-all hover:scale-105 w-full sm:w-auto text-center">
                         ¡QUIERO MI LUGAR!
                     </a>
                     <a
-                        href={`${whatsappBaseUrl}?text=${encodeURIComponent("Hola, quisiera solicitar una Clase Muestra para conocer la escuela")}`}
+                        href={muestraUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={trackLead}

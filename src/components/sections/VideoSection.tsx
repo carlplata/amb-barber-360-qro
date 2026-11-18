@@ -2,7 +2,7 @@ import { pixelTrackers } from "@/lib/pixel";
 
 export function VideoSection() {
     return (
-        <section className="py-12 sm:py-20 bg-black text-white">
+        <section id="escuela" className="py-12 sm:py-20 bg-black text-white">
             <div className="max-w-4xl mx-auto px-4 text-center">
                 <h2 className="text-2xl sm:text-4xl font-bold mb-6 sm:mb-12 font-heading uppercase tracking-wider">
                     Conoce Nuestra Escuela

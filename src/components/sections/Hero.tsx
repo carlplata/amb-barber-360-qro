@@ -1,15 +1,12 @@
-import { useState, useEffect } from "react";
-import { linktreeUrl, userSegments } from "@/data/landing-page";
+import { useEffect } from "react";
+import { Star } from "lucide-react";
+import { userSegments, googleReviews } from "@/data/landing-page";
 import { pixelTrackers } from "@/lib/pixel";
+import { useSelectedSegment, buildWhatsAppUrl } from "@/lib/whatsapp";
 import { UserSegmentsSection } from "@/components/sections/UserSegmentsSection";
 
-interface HeroProps {
-    selectedId: string | null;
-    onSelect: (id: string | null) => void;
-}
-
-export function Hero({ selectedId, onSelect }: HeroProps) {
-    // State is now managed by parent
+export function Hero() {
+    const selectedId = useSelectedSegment();
 
     // Auto-scroll to title on selection change (for mobile feedback loop)
     useEffect(() => {
@@ -35,24 +32,11 @@ export function Hero({ selectedId, onSelect }: HeroProps) {
         ? activeSegment.heroSubheadline
         : "El curso más completo con 5 certificaciones oficiales y 90% de práctica real.";
 
-    const ctaText = activeSegment ? activeSegment.cta : "Agenda Clase Muestra";
-    const ctaLink = activeSegment ? activeSegment.ctaUrl : linktreeUrl;
-
-    // Determine if the link is internal (anchor) or external
-    const isInternalLink = ctaLink.startsWith("#");
-    const linkAttributes = isInternalLink
-        ? {}
-        : { target: "_blank", rel: "noopener noreferrer" };
+    const ctaText = activeSegment ? activeSegment.cta : "Agenda tu Clase Muestra Gratis";
+    const ctaLink = buildWhatsAppUrl("claseMuestra", selectedId);
 
     const handlePrimaryClick = () => {
-        if (isInternalLink) {
-            pixelTrackers.trackCTA("hero", `scroll_to_${ctaLink}`);
-        } else {
-            if (ctaLink.includes("linktr.ee")) {
-                pixelTrackers.trackLinktree("hero_primary");
-            }
-            pixelTrackers.trackWhatsApp("hero", ctaText);
-        }
+        pixelTrackers.trackWhatsApp("hero", ctaText);
     };
 
     return (
@@ -91,19 +75,31 @@ export function Hero({ selectedId, onSelect }: HeroProps) {
                     <p key={selectedId + "-p"} className="text-gray-100 text-base sm:text-lg md:text-xl font-light mb-6 max-w-2xl mx-auto animate-fade-in px-4 tracking-wide leading-relaxed drop-shadow-md">
                         {subheadline}
                     </p>
+                    <a
+                        href={googleReviews.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => pixelTrackers.trackCTA("hero", "Reseñas Google")}
+                        className="inline-flex items-center gap-2 self-center rounded-full bg-black/40 border border-white/15 px-4 py-1.5 text-sm text-gray-100 hover:bg-black/60 transition-colors"
+                    >
+                        <span className="flex text-yellow-400" aria-hidden="true">
+                            {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="w-4 h-4 fill-current" />)}
+                        </span>
+                        <span><strong>{googleReviews.rating}</strong> en Google · {googleReviews.count} reseñas · +500 egresados</span>
+                    </a>
                 </div>
 
                 {/* Dynamic Segmentation Grid */}
                 <div className="w-full max-w-5xl mb-8">
-                    <UserSegmentsSection onSelect={onSelect} selectedId={selectedId} />
+                    <UserSegmentsSection selectedId={selectedId} />
                 </div>
 
                 {/* CTAs */}
                 <div className="flex flex-col sm:flex-row gap-4 justify-center items-center w-full max-w-sm sm:max-w-none mx-auto mt-4">
-                    <a href={ctaLink} {...linkAttributes} onClick={handlePrimaryClick} className="w-full sm:w-auto btn-primary h-12 text-base shadow-xl hover:shadow-2xl text-center whitespace-nowrap">
+                    <a href={ctaLink} target="_blank" rel="noopener noreferrer" onClick={handlePrimaryClick} className="w-full sm:w-auto btn-primary h-12 text-base shadow-xl hover:shadow-2xl text-center whitespace-nowrap">
                         {ctaText}
                     </a>
-                    <a href="https://wa.me/5214423643964" target="_blank" rel="noopener noreferrer" onClick={() => pixelTrackers.trackWhatsApp("hero", "Hablar con asesor")} className="w-full sm:w-auto btn-outline h-12 text-base text-center whitespace-nowrap">
+                    <a href={buildWhatsAppUrl("asesor", selectedId)} target="_blank" rel="noopener noreferrer" onClick={() => pixelTrackers.trackWhatsApp("hero", "Hablar con asesor")} className="w-full sm:w-auto btn-outline h-12 text-base text-center whitespace-nowrap">
                         Hablar con asesor
                     </a>
                 </div>

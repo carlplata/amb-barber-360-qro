@@ -1,8 +1,10 @@
 import { Video, MapPin } from "lucide-react";
 import { googleMapsUrl } from "@/data/landing-page";
+import { useWhatsAppUrl } from "@/lib/whatsapp";
 import { pixelTrackers } from "@/lib/pixel";
 
 export function LocationSection() {
+    const videoUrl = useWhatsAppUrl("videollamada");
     return (
         <section id="location" className="py-8 sm:py-20 bg-neutral-900 text-white relative overflow-hidden">
             {/* Background Map Effect (Optional) */}
@@ -27,7 +29,7 @@ export function LocationSection() {
 
                         <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start items-stretch sm:items-center">
                             <a
-                                href="https://wa.me/5214423643964?text=Hola,%20quisiera%20agendar%20una%20videollamada%20para%20conocer%20la%20escuela"
+                                href={videoUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={() => pixelTrackers.trackWhatsApp("location_section", "Agendar Videollamada")}

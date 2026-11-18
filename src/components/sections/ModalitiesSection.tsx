@@ -1,6 +1,9 @@
-import { modalities, linktreeUrl } from "@/data/landing-page";
+import { modalities } from "@/data/landing-page";
+import { useWhatsAppUrl } from "@/lib/whatsapp";
+import { pixelTrackers } from "@/lib/pixel";
 
 export function ModalitiesSection() {
+    const horariosUrl = useWhatsAppUrl("horarios");
     return (
         <section id="modalities" className="py-12 sm:py-20 bg-gray-100 text-black">
             <div className="max-w-4xl mx-auto px-4 text-center">
@@ -25,7 +28,7 @@ export function ModalitiesSection() {
                         🎯 Ambos cursos constan de 25 clases 100% prácticas, en Querétaro<br />
                         ⏱️ Tú eliges el ritmo: entre semana o fines de semana
                     </p>
-                    <a href={linktreeUrl} target="_blank" rel="noopener noreferrer" className="bg-black text-yellow-400 px-6 py-3 sm:px-8 sm:py-4 rounded-lg font-bold text-base sm:text-lg hover:bg-gray-800 transition-transform hover:scale-105 font-heading uppercase inline-block">
+                    <a href={horariosUrl} target="_blank" rel="noopener noreferrer" onClick={() => pixelTrackers.trackWhatsApp("modalities", "Consultar horarios")} className="bg-black text-yellow-400 px-6 py-3 sm:px-8 sm:py-4 rounded-lg font-bold text-base sm:text-lg hover:bg-gray-800 transition-transform hover:scale-105 font-heading uppercase inline-block">
                         Consultar horarios disponibles
                     </a>
                 </div>

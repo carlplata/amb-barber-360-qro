@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { SEO } from "@/components/SEO";
 import { schema } from "@/data/landing-page";
 import { StickyCTA } from "@/components/ui/StickyCTA";
@@ -17,9 +16,10 @@ import { GallerySection } from "@/components/sections/GallerySection";
 import { MasterCoursesSection } from "@/components/sections/MasterCoursesSection";
 import { ReadyToStartSection } from "@/components/sections/ReadyToStartSection";
 import { LocationSection } from "@/components/sections/LocationSection";
+import { UpcomingGroupsSection } from "@/components/sections/UpcomingGroupsSection";
 
-// Static parts of the page are created once so picking a segment in the Hero
-// only re-renders the Hero and Testimonials (keeps clicks responsive).
+// Las secciones se crean una sola vez; las que dependen del objetivo elegido
+// se actualizan solas con useSelectedSegment (mantiene los clics rápidos).
 const seo = (
     <SEO
         title="Curso de Barbería Profesional en Querétaro | Aprende desde Cero - AMB"
@@ -32,22 +32,24 @@ const seo = (
     </SEO>
 );
 
-const middleSections = (
+/**
+ * Orden pensado para convertir:
+ * promesa + prueba social → por qué nosotros → ver la escuela → resultados de alumnos →
+ * modalidades → precios → qué incluye → fechas (urgencia) → respaldo → dudas → cierre.
+ */
+const page = (
     <>
         <BenefitsSection />
         <VideoSection />
-        <InscriptionSection />
+        <TestimonialsSection />
         <ModalitiesSection />
         <PricingSection />
+        <InscriptionSection />
+        <UpcomingGroupsSection />
         <CertificatesSection />
-        <FAQSection />
-    </>
-);
-
-const bottomSections = (
-    <>
         <GallerySection />
         <MasterCoursesSection />
+        <FAQSection />
         <ReadyToStartSection />
         <LocationSection />
         <Footer />
@@ -57,19 +59,13 @@ const bottomSections = (
 
 const navbar = <Navbar />;
 
-const Home = () => {
-    const [selectedId, setSelectedId] = useState<string | null>(null);
-
-    return (
-        <div className="min-h-screen bg-black">
-            {seo}
-            {navbar}
-            <Hero selectedId={selectedId} onSelect={setSelectedId} />
-            {middleSections}
-            <TestimonialsSection selectedId={selectedId} />
-            {bottomSections}
-        </div>
-    );
-};
+const Home = () => (
+    <div className="min-h-screen bg-black">
+        {seo}
+        {navbar}
+        <Hero />
+        {page}
+    </div>
+);
 
 export default Home;

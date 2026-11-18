@@ -1,186 +1,131 @@
 import { useState } from "react";
-import { pricingOptions, modalities, whatsappBaseUrl } from "@/data/landing-page";
-import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { Check, Gift, Info, ZoomIn } from "lucide-react";
+import { modalities, fallbackPrices, type PricePlan } from "@/data/landing-page";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import { motion, AnimatePresence } from "framer-motion";
 import { pixelTrackers } from "@/lib/pixel";
+import { useSheetTab, isYes, type SheetRow } from "@/lib/sheet";
+import { useSelectedSegment, buildWhatsAppUrl } from "@/lib/whatsapp";
+
+const mxn = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 });
+
+/** Convierte las filas de la pestaña "Precios" de Google Sheets. */
+function toPlans(rows: SheetRow[]): PricePlan[] {
+    const plans = rows
+        .filter((r) => isYes(r["Mostrar"]))
+        .map((r) => ({
+            modality: (r["Modalidad"] ?? "").toLowerCase().includes("6") ? "6 meses" : "3 meses",
+            plan: r["Plan"] ?? "",
+            price: Number((r["Precio (MXN)"] ?? "").replace(/[^\d.]/g, "")),
+            label: r["Etiqueta"] ?? "",
+            detail: r["Detalle"] ?? "",
+            featured: isYes(r["Destacado"]),
+        }) as PricePlan)
+        .filter((p) => p.plan && p.price > 0);
+    return plans.length ? plans : fallbackPrices;
+}
 
 export function PricingSection() {
-    const [selectedModality, setSelectedModality] = useState(0); // 0 = 3 meses, 1 = 6 meses
+    const [selected, setSelected] = useState(0); // 0 = 3 meses, 1 = 6 meses
+    const segmentId = useSelectedSegment();
+    const { data: plans } = useSheetTab("Precios", toPlans, fallbackPrices);
 
-    const createWhatsAppLink = (planTitle: string) => {
-        const modalityName = selectedModality === 0 ? "3 Meses (Intensivo)" : "6 Meses (Sabatino)";
-        const message = `¡Hola! Vi la tabla de precios y me interesa el plan de *${planTitle}* para la modalidad de *${modalityName}*. ¿Cómo puedo apartar mi lugar?`;
-        return `${whatsappBaseUrl}?text=${encodeURIComponent(message)}`;
-    };
+    const modality = modalities[selected];
+    const visible = plans.filter((p) => p.modality === modality.key);
+    const perClass = plans.filter((p) => /clase/i.test(p.plan)).map((p) => p.price);
+    const fromPrice = perClass.length ? Math.min(...perClass) : null;
 
     const handleModalityChange = (index: number) => {
-        const modalityName = modalities[index].title;
-        pixelTrackers.trackCTA("pricing_modality", modalityName);
-        setSelectedModality(index);
+        pixelTrackers.trackCTA("pricing_modality", modalities[index].title);
+        setSelected(index);
     };
-
-    const handlePlanClick = (planTitle: string) => {
-        const modalityName = selectedModality === 0 ? "3 Meses" : "6 Meses";
-        pixelTrackers.trackPricing(planTitle, modalityName);
-        pixelTrackers.trackWhatsApp("pricing_table", planTitle);
-    };
-
-    const inclusions = [
-        { title: "Mandil de Cuero", desc: "Uniforme oficial AMB" },
-        { title: "Manual Técnico", desc: "Guía paso a paso" },
-        { title: "Membresía Vitalicia", desc: "Precios de costo en herramienta" }
-    ];
 
     return (
         <section id="pricing" className="py-12 sm:py-24 bg-neutral-900 text-white relative overflow-hidden">
-            <div className="absolute inset-0 bg-[url('/subtle-pattern.png')] opacity-5 pointer-events-none"></div>
-            
             <div className="max-w-5xl mx-auto px-4 relative z-10">
-                <div className="text-center mb-10 sm:mb-16">
+                <div className="text-center mb-10 sm:mb-14">
                     <h2 className="font-heading font-bold text-2xl sm:text-5xl mb-4 uppercase tracking-wide sm:tracking-wider gradient-text">
                         Planes de Inversión
                     </h2>
-                    <p className="text-neutral-400 text-lg max-w-2xl mx-auto">
-                        Selecciona tu modalidad y elige el plan que mejor se adapte a tu ritmo.
+                    {fromPrice && (
+                        <p className="text-white text-xl sm:text-2xl font-bold mb-2">
+                            Desde <span className="text-primary">{mxn.format(fromPrice)}</span> por clase
+                        </p>
+                    )}
+                    <p className="text-neutral-400 text-base sm:text-lg max-w-2xl mx-auto">
+                        Elige tu modalidad y la forma de pago que mejor se adapte a ti.
                     </p>
                 </div>
 
-                {/* MODALITY SELECTOR (TABS) */}
-                <div className="flex p-1.5 bg-neutral-800/50 backdrop-blur-sm rounded-2xl w-full max-w-lg mx-auto mb-10 border border-white/5">
-                    {modalities.map((modality, index) => (
+                {/* Selector de modalidad */}
+                <div className="flex p-1.5 bg-neutral-800/50 rounded-2xl w-full max-w-lg mx-auto mb-8 border border-white/5" role="tablist">
+                    {modalities.map((m, index) => (
                         <button
-                            key={index}
+                            key={m.key}
+                            role="tab"
+                            aria-selected={selected === index}
                             onClick={() => handleModalityChange(index)}
-                            className={`flex-1 py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-all duration-300 flex items-center justify-center gap-2 ${
-                                selectedModality === index 
-                                ? "bg-primary text-black shadow-glow-sm" 
-                                : "text-neutral-400 hover:text-white"
+                            className={`flex-1 py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-colors duration-300 flex items-center justify-center gap-2 ${
+                                selected === index ? "bg-primary text-black shadow-glow-sm" : "text-neutral-400 hover:text-white"
                             }`}
                         >
-                            <span className="text-lg">{modality.icon}</span>
-                            {modality.title.split('(')[0]}
+                            <span className="text-lg">{m.icon}</span>
+                            {m.title.split("(")[0]}
                         </button>
                     ))}
                 </div>
+                <p className="text-center text-neutral-400 text-sm mb-8">{modality.desc}</p>
 
-                {/* MAIN CONTENT AREA */}
-                <div className="space-y-8">
-                    {/* PRICING TABLE IMAGE */}
-                    <AnimatePresence mode="wait">
-                        <motion.div
-                            key={selectedModality}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -20 }}
-                            transition={{ duration: 0.4 }}
-                            className="relative rounded-3xl overflow-hidden border border-white/10 bg-neutral-800 shadow-2xl"
-                        >
-                            <Dialog>
-                                <DialogTrigger asChild>
-                                    <button className="w-full group relative block">
-                                        <img
-                                            src={modalities[selectedModality].priceImage}
-                                            alt={`Tabla de precios ${modalities[selectedModality].title}`}
-                                            className="w-full max-h-[60vh] object-contain object-top cursor-zoom-in group-hover:brightness-90 transition-all duration-300"
-                                            loading="eager"
-                                        />
-                                        <div className="absolute bottom-3 right-3 bg-black/70 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                            <ZoomIn className="w-3.5 h-3.5" />
-                                            Ver completa
-                                        </div>
-                                    </button>
-                                </DialogTrigger>
-                                <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto p-2">
-                                    <img
-                                        src={modalities[selectedModality].priceImage}
-                                        alt={`Tabla de precios ${modalities[selectedModality].title}`}
-                                        className="w-full h-auto object-contain"
-                                    />
-                                </DialogContent>
-                            </Dialog>
-
-                            <div className="absolute top-4 right-4 hidden sm:block pointer-events-none">
-                                <Badge className="bg-black/60 backdrop-blur-md border-white/20 text-white py-2 px-4 shadow-xl">
-                                    <Info className="w-4 h-4 mr-2 text-primary" />
-                                    Tabla Oficial Actualizada
-                                </Badge>
-                            </div>
-                        </motion.div>
-                    </AnimatePresence>
-
-                    {/* VIP INCLUSIONS BANNER - FIXES IMAGE DEFECT */}
-                    <div className="bg-gradient-to-r from-amber-500/10 via-primary/20 to-amber-500/10 border border-primary/30 rounded-3xl p-6 sm:p-8 relative overflow-hidden group">
-                        <div className="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 bg-primary/10 rounded-full blur-3xl group-hover:bg-primary/20 transition-all duration-700"></div>
-                        
-                        <div className="relative z-10">
-                            <div className="flex items-center gap-3 mb-6">
-                                <div className="p-3 bg-primary text-black rounded-xl shadow-glow-sm">
-                                    <Gift className="w-6 h-6" />
-                                </div>
-                                <h3 className="text-xl sm:text-2xl font-bold font-heading text-white">
-                                    ¡Tu Inscripción lo incluye TODO!
-                                </h3>
-                            </div>
-                            
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                                {inclusions.map((item, i) => (
-                                    <div key={i} className="flex items-start gap-4">
-                                        <div className="mt-1 bg-primary/20 p-1 rounded-full">
-                                            <Check className="w-4 h-4 text-primary" />
-                                        </div>
-                                        <div>
-                                            <p className="font-bold text-white leading-tight">{item.title}</p>
-                                            <p className="text-neutral-400 text-sm">{item.desc}</p>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-
-                            <p className="mt-6 text-xs sm:text-sm text-neutral-400 italic flex items-center gap-2">
-                                <Info className="w-4 h-4" />
-                                *El uniforme, manual y membresía están incluidos en todos nuestros planes.
-                            </p>
-                        </div>
-                    </div>
-
-                    {/* SEGMENTED WHATSAPP BUTTONS */}
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                        {pricingOptions.map((option, index) => (
+                {/* Planes */}
+                <div key={selected} className={`grid grid-cols-2 gap-3 sm:gap-4 mb-8 animate-fade-in ${visible.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+                    {visible.map((p) => {
+                        const url = buildWhatsAppUrl(
+                            "apartarLugar",
+                            segmentId,
+                            `Me interesa el plan ${p.plan} (${mxn.format(p.price)}) de la modalidad ${modality.title}.`
+                        );
+                        return (
                             <a
-                                key={index}
-                                href={createWhatsAppLink(option.title)}
+                                key={p.plan}
+                                href={url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                onClick={() => handlePlanClick(option.title)}
-                                className={`group flex flex-col items-center justify-center p-3 sm:p-5 rounded-2xl border transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] ${
-                                    option.popular 
-                                    ? "bg-primary border-primary text-black shadow-glow" 
-                                    : "bg-neutral-800/50 border-white/10 text-white hover:border-primary/50"
+                                onClick={() => {
+                                    pixelTrackers.trackPricing(p.plan, modality.title);
+                                    pixelTrackers.trackWhatsApp("pricing_table", p.plan);
+                                }}
+                                className={`group relative flex flex-col items-center text-center p-4 sm:p-6 rounded-2xl border transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98] ${
+                                    p.featured
+                                        ? "bg-primary border-primary text-black shadow-glow col-span-2 lg:col-span-1"
+                                        : "bg-neutral-800/60 border-white/10 text-white hover:border-primary/50"
                                 }`}
                             >
-                                <span className={`text-xs uppercase tracking-tighter font-bold mb-1 ${option.popular ? 'text-black/60' : 'text-primary'}`}>
-                                    {option.discount ? `Ahorra ${option.discount.replace('-','')}` : 'Acceso Inmediato'}
-                                </span>
-                                <div className="flex items-center gap-1.5 mb-1">
-                                    <span className="font-bold text-sm sm:text-base leading-tight text-center">{option.title}</span>
-                                    <WhatsAppIcon className={`w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0 group-hover:scale-110 transition-transform ${option.popular ? 'text-black/70' : 'text-green-400'}`} />
-                                </div>
-                                {option.popular && (
-                                    <span className="text-xs bg-black/10 px-2 py-0.5 rounded-full font-bold">
+                                {p.featured && (
+                                    <span className="absolute -top-3 bg-black text-primary text-[11px] font-bold px-3 py-1 rounded-full">
                                         RECOMENDADO ⭐
                                     </span>
                                 )}
+                                <span className={`text-xs uppercase font-bold tracking-wide mb-2 ${p.featured ? "text-black/70" : "text-primary"}`}>
+                                    {p.plan}
+                                </span>
+                                <span className="text-2xl sm:text-3xl font-black font-heading">{mxn.format(p.price)}</span>
+                                {p.label && (
+                                    <span className={`mt-2 text-[11px] sm:text-xs font-bold px-2 py-0.5 rounded-full ${p.featured ? "bg-black/15" : "bg-green-500/15 text-green-400"}`}>
+                                        {p.label}
+                                    </span>
+                                )}
+                                {p.detail && (
+                                    <span className={`mt-2 text-xs ${p.featured ? "text-black/80" : "text-neutral-400"}`}>{p.detail}</span>
+                                )}
+                                <span className={`mt-3 inline-flex items-center gap-1.5 text-xs font-bold ${p.featured ? "text-black" : "text-green-400"}`}>
+                                    <WhatsAppIcon className="w-4 h-4" /> Apartar lugar
+                                </span>
                             </a>
-                        ))}
-                    </div>
-                    
-                    <p className="text-center text-neutral-500 text-xs mt-4">
-                        Al dar clic serás redirigido a WhatsApp para hablar con un asesor.
-                    </p>
+                        );
+                    })}
                 </div>
+
+                <p className="text-center text-neutral-500 text-xs mt-6">
+                    Al dar clic hablarás por WhatsApp con un asesor. Precios en pesos mexicanos.
+                </p>
             </div>
         </section>
     );
