@@ -60,6 +60,9 @@ export function Navbar() {
                             <Link to="/" className="text-white font-heading font-black uppercase tracking-widest text-2xl active:text-primary transition-colors" onClick={() => { setIsOpen(false); window.scrollTo(0, 0); pixelTrackers.trackCTA("navbar_mobile", "Inicio"); }}>
                                 Inicio
                             </Link>
+                            <a href="#temario" className="text-gray-300 font-heading font-bold uppercase tracking-widest text-xl active:text-white transition-colors" onClick={() => { setIsOpen(false); pixelTrackers.trackCTA("navbar_mobile", "Temario"); }}>
+                                Temario
+                            </a>
                             <a href="#modalities" className="text-gray-300 font-heading font-bold uppercase tracking-widest text-xl active:text-white transition-colors" onClick={() => { setIsOpen(false); pixelTrackers.trackCTA("navbar_mobile", "Horarios"); }}>
                                 Horarios
                             </a>

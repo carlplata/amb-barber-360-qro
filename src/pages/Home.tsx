@@ -17,6 +17,7 @@ import { MasterCoursesSection } from "@/components/sections/MasterCoursesSection
 import { ReadyToStartSection } from "@/components/sections/ReadyToStartSection";
 import { LocationSection } from "@/components/sections/LocationSection";
 import { UpcomingGroupsSection } from "@/components/sections/UpcomingGroupsSection";
+import { CurriculumSection } from "@/components/sections/CurriculumSection";
 
 // Las secciones se crean una sola vez; las que dependen del objetivo elegido
 // se actualizan solas con useSelectedSegment (mantiene los clics rápidos).
@@ -34,13 +35,14 @@ const seo = (
 
 /**
  * Orden pensado para convertir:
- * promesa + prueba social → por qué nosotros → ver la escuela → resultados de alumnos →
+ * promesa + prueba social → por qué nosotros → ver la escuela → temario → resultados de alumnos →
  * modalidades → precios → qué incluye → fechas (urgencia) → respaldo → dudas → cierre.
  */
 const page = (
     <>
         <BenefitsSection />
         <VideoSection />
+        <CurriculumSection />
         <TestimonialsSection />
         <ModalitiesSection />
         <PricingSection />

@@ -34,6 +34,46 @@ export const fallbackPrices: PricePlan[] = [
     { modality: "6 meses", plan: "Contado", price: 10500, label: "20% de descuento", detail: "Incluye inscripción y titulación", featured: true },
 ];
 
+/** Temario del curso Barbería 360° (según el Classroom "Curso Maestro en Orden"). */
+export const curriculum = [
+    {
+        module: "Fundamentos",
+        classes: "Clases 1–3",
+        icon: "📚",
+        topics: ["Historia de la barbería y manejo de la silla", "Herramientas de trabajo y su uso", "Protocolo de servicio al cliente"],
+    },
+    {
+        module: "Tijera y corte clásico",
+        classes: "Clases 4–6",
+        icon: "✂️",
+        topics: ["Corte a tijera seccionado", "Desvanecido a tijera", "Corte escolar clásico con máquina"],
+    },
+    {
+        module: "Barba y emprendimiento",
+        classes: "Clases 7–9",
+        icon: "🧔",
+        topics: ["Tipos de barba, barba y ceja clásica", "Examen del primer bloque", "Proyecto empresarial: tu propia barbería"],
+    },
+    {
+        module: "Cortes modernos",
+        classes: "Clases 10–14",
+        icon: "💈",
+        topics: ["Corte escolar moderno", "Mohicano / Mohawk", "Taper y barba desvanecida", "Examen del segundo bloque"],
+    },
+    {
+        module: "Fades",
+        classes: "Clases 15–19",
+        icon: "🔥",
+        topics: ["Low, medium y high fade", "Barba y depilado con cera", "Examen del tercer bloque"],
+    },
+    {
+        module: "Técnicas avanzadas",
+        classes: "Clases 20–23",
+        icon: "🏆",
+        topics: ["High taper desde cero", "Burst fade", "Corte con greca", "Barba con pigmento (black top)"],
+    },
+];
+
 export const certificates = [
     { name: "BARBICIDE® Certification", image: "/images/brand/cert-barbicide.webp" },
     { name: "Be Healthy Initiative", image: "/images/brand/cert-be-healthy.webp" },
