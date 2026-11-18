@@ -26,7 +26,7 @@ export function Navbar() {
                     </Link>
 
                     <div className="hidden md:flex items-center space-x-3">
-                        <a href="#pricing" onClick={() => pixelTrackers.trackCTA("navbar", "Precios")} className="btn-glass px-4 py-2.5 whitespace-nowrap">
+                        <a href="/#pricing" onClick={() => pixelTrackers.trackCTA("navbar", "Precios")} className="btn-glass px-4 py-2.5 whitespace-nowrap">
                             Precios
                         </a>
                         <a href={muestraUrl} target="_blank" rel="noopener noreferrer" onClick={() => pixelTrackers.trackWhatsApp("navbar", "🎁 Clase Muestra")} className="btn-primary px-4 py-2.5 whitespace-nowrap">
@@ -60,19 +60,19 @@ export function Navbar() {
                             <Link to="/" className="text-white font-heading font-black uppercase tracking-widest text-2xl active:text-primary transition-colors" onClick={() => { setIsOpen(false); window.scrollTo(0, 0); pixelTrackers.trackCTA("navbar_mobile", "Inicio"); }}>
                                 Inicio
                             </Link>
-                            <a href="#temario" className="text-gray-300 font-heading font-bold uppercase tracking-widest text-xl active:text-white transition-colors" onClick={() => { setIsOpen(false); pixelTrackers.trackCTA("navbar_mobile", "Temario"); }}>
+                            <a href="/#temario" className="text-gray-300 font-heading font-bold uppercase tracking-widest text-xl active:text-white transition-colors" onClick={() => { setIsOpen(false); pixelTrackers.trackCTA("navbar_mobile", "Temario"); }}>
                                 Temario
                             </a>
-                            <a href="#modalities" className="text-gray-300 font-heading font-bold uppercase tracking-widest text-xl active:text-white transition-colors" onClick={() => { setIsOpen(false); pixelTrackers.trackCTA("navbar_mobile", "Horarios"); }}>
+                            <a href="/#modalities" className="text-gray-300 font-heading font-bold uppercase tracking-widest text-xl active:text-white transition-colors" onClick={() => { setIsOpen(false); pixelTrackers.trackCTA("navbar_mobile", "Horarios"); }}>
                                 Horarios
                             </a>
-                            <a href="#pricing" className="text-gray-300 font-heading font-bold uppercase tracking-widest text-xl active:text-white transition-colors" onClick={() => { setIsOpen(false); pixelTrackers.trackCTA("navbar_mobile", "Precios"); }}>
+                            <a href="/#pricing" className="text-gray-300 font-heading font-bold uppercase tracking-widest text-xl active:text-white transition-colors" onClick={() => { setIsOpen(false); pixelTrackers.trackCTA("navbar_mobile", "Precios"); }}>
                                 Precios
                             </a>
-                            <a href="#certificates" className="text-gray-400 font-heading font-bold uppercase tracking-widest text-lg active:text-white transition-colors" onClick={() => { setIsOpen(false); pixelTrackers.trackCTA("navbar_mobile", "Certificaciones"); }}>
+                            <a href="/#certificates" className="text-gray-400 font-heading font-bold uppercase tracking-widest text-lg active:text-white transition-colors" onClick={() => { setIsOpen(false); pixelTrackers.trackCTA("navbar_mobile", "Certificaciones"); }}>
                                 Certificaciones
                             </a>
-                            <a href="#location" className="text-gray-400 font-heading font-bold uppercase tracking-widest text-lg active:text-white transition-colors" onClick={() => { setIsOpen(false); pixelTrackers.trackCTA("navbar_mobile", "Ubicación"); }}>
+                            <a href="/#location" className="text-gray-400 font-heading font-bold uppercase tracking-widest text-lg active:text-white transition-colors" onClick={() => { setIsOpen(false); pixelTrackers.trackCTA("navbar_mobile", "Ubicación"); }}>
                                 Ubicación
                             </a>
                         </div>
@@ -81,7 +81,7 @@ export function Navbar() {
                             <a href={muestraUrl} target="_blank" rel="noopener noreferrer" onClick={() => pixelTrackers.trackWhatsApp("navbar_mobile", "🎁 Clase Muestra")} className="btn-primary w-full h-12 flex items-center justify-center text-lg">
                                 🎁 Clase Muestra
                             </a>
-                            <a href="#proximos-grupos" onClick={() => { setIsOpen(false); pixelTrackers.trackCTA("navbar_mobile", "Próximos grupos"); }} className="btn-glass w-full h-12 flex items-center justify-center text-base">
+                            <a href="/#proximos-grupos" onClick={() => { setIsOpen(false); pixelTrackers.trackCTA("navbar_mobile", "Próximos grupos"); }} className="btn-glass w-full h-12 flex items-center justify-center text-base">
                                 📅 Próximos grupos
                             </a>
                         </div>
