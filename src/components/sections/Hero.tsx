@@ -76,7 +76,7 @@ export function Hero({ selectedId, onSelect }: HeroProps) {
             <div className="max-w-6xl mx-auto text-center px-4 z-10 relative animate-fade-in-up flex flex-col items-center">
                 {/* Logo Section */}
                 <img
-                    src="/lovable-uploads/ae0a782f-1452-445a-a992-875f288b3932.png"
+                    src="/images/brand/logo-amb.png"
                     alt="AMB Logo"
                     className="w-24 sm:w-40 md:w-48 lg:w-56 mx-auto mb-6 sm:mb-8 object-contain animate-bounce-in opacity-90 drop-shadow-2xl"
                 />

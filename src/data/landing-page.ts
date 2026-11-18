@@ -7,23 +7,23 @@ export const benefits = [
     { icon: "🏅", title: "5 Certificaciones Oficiales", description: "Tu título con valor curricular real" },
     { icon: "💼", title: "Conecta con Empleo", description: "Acceso directo a las mejores barberías" },
     { icon: "📦", title: "Tu Equipo al Mejor Precio", description: "Descuentos de por vida en herramientas" },
-    { icon: "📍", title: "Ubicación Premium", description: "La mejor escuela de barbería en el centro de Querétaro" },
+    { icon: "📍", title: "Ubicación Premium", description: "A un paso de Los Arcos de Querétaro" },
     { icon: "👥", title: "Grupos Pequeños", description: "Atención personalizada (Máx 15 alumnos)" },
 ];
 
 export const pricingOptions = [
-    { title: "Pago por Clase", description: "Paga solo el día que asistes. Sin compromisos.", price: "Precio Base", discount: "", image: "/images/pago por clase.webp", plan: "por-clase", popular: false },
-    { title: "Pago Quincenal", description: "Ahorra dinero pagando cada 15 días.", price: "Ahorras 8%", discount: "-8%", image: "/images/pago por quincena.webp", plan: "quincenal", popular: false },
-    { title: "Pago Mensual", description: "Obtén un mejor precio pagando tu mes por adelantado.", price: "Ahorras 14%", discount: "-14%", image: "/images/pago mensual.webp", plan: "mensual", popular: false },
-    { title: "Curso Completo", description: "¡La opción más inteligente! Obtén el precio más bajo posible.", price: "Ahorras 20%", discount: "-20%", image: "/images/curso completo.webp", plan: "curso-completo", popular: true },
+    { title: "Pago por Clase", description: "Paga solo el día que asistes. Sin compromisos.", price: "Precio Base", discount: "", image: "/images/pago-por-clase.webp", plan: "por-clase", popular: false },
+    { title: "Pago Quincenal", description: "Ahorra dinero pagando cada 15 días.", price: "Ahorras 8%", discount: "-8%", image: "/images/pago-quincenal.webp", plan: "quincenal", popular: false },
+    { title: "Pago Mensual", description: "Obtén un mejor precio pagando tu mes por adelantado.", price: "Ahorras 14%", discount: "-14%", image: "/images/pago-mensual.webp", plan: "mensual", popular: false },
+    { title: "Curso Completo", description: "¡La opción más inteligente! Obtén el precio más bajo posible.", price: "Ahorras 20%", discount: "-20%", image: "/images/pago-curso-completo.webp", plan: "curso-completo", popular: true },
 ];
 
 export const certificates = [
-    { name: "BARBICIDE® Certification", image: "/lovable-uploads/92910c3a-9ab9-4040-81b7-2400bf55429f.webp" },
-    { name: "Be Healthy Initiative", image: "/lovable-uploads/1dd4286a-901c-4cba-9e53-53d06179454d.webp" },
-    { name: "AMB Certificación Oficial", image: "/lovable-uploads/bd1b84e7-cb19-4084-a1b4-daae1f7deba9.webp" },
-    { name: "Amos Academy", image: "/lovable-uploads/ed4fd92b-1021-4a93-a841-12eeaaee8ffd.webp" },
-    { name: "Fundación Carlos Slim", image: "/lovable-uploads/056b97e0-40b6-4bec-8dd9-a6452668c10b.webp" },
+    { name: "BARBICIDE® Certification", image: "/images/brand/cert-barbicide.webp" },
+    { name: "Be Healthy Initiative", image: "/images/brand/cert-be-healthy.webp" },
+    { name: "AMB Certificación Oficial", image: "/images/brand/cert-amb.webp" },
+    { name: "Amos Academy", image: "/images/brand/cert-amos-academy.webp" },
+    { name: "Fundación Carlos Slim", image: "/images/brand/cert-fundacion-carlos-slim.webp" },
 ];
 
 export const modalities = [
@@ -87,7 +87,7 @@ export const testimonials = [
     { name: "Carlos M.", text: "La asesoría para abrir mi local fue clave. No solo aprendes a cortar, aprendes a vender. 100% recomendado.", rating: 5, image: "/images/testimonial_entrepreneur_real.webp", role: "Emprendedor", segments: ["negocio"] },
 
     // Empleo / Rápido
-    { name: "Marco Becerra", text: "El mejor curso de barbería que pude tomar. Era guardia, ahora soy barbero profesional y gano el triple.", rating: 5, image: "/images/IMG_5113.webp", role: "Barbero Profesional (Egresado)", segments: ["empleo", "extra"] },
+    { name: "Marco Becerra", text: "El mejor curso de barbería que pude tomar. Era guardia, ahora soy barbero profesional y gano el triple.", rating: 5, image: "/images/segmento-hijo.webp", role: "Barbero Profesional (Egresado)", segments: ["empleo", "extra"] },
     { name: "Kevin Torres", text: "Terminé el curso y a la semana ya estaba trabajando gracias a su bolsa de trabajo. Excelente ambiente.", rating: 5, image: "/images/testimonial_graduate_real.webp", role: "Egresado AMB", segments: ["empleo"] },
 
     // Estilista
@@ -105,12 +105,12 @@ export const testimonials = [
 ];
 
 export const galleryImages = [
-    "/images/editadas escuela-20.webp",
-    "/images/editadas escuela-37.webp",
-    "/images/editadas escuela-39.webp",
-    "/images/Imagen de WhatsApp 2025-05-26 a las 14.31.09_0019abd3.webp",
-    "/images/Imagen de WhatsApp 2025-05-26 a las 14.31.08_b411930b.webp",
-    "/images/IMG_5084.webp",
+    "/images/galeria-1.webp",
+    "/images/galeria-2.webp",
+    "/images/galeria-3.webp",
+    "/images/galeria-4.webp",
+    "/images/galeria-5.webp",
+    "/images/galeria-6.webp",
 ];
 
 // URLs
@@ -123,8 +123,8 @@ export const schema = {
         {
             "@type": "LocalBusiness",
             "name": "AMB Barbería 360 Querétaro",
-            "image": "https://lovable.dev/opengraph-image-p98pqg.png",
-            "url": "https://amb-barber-360-qro.netlify.app/",
+            "image": "https://ambbarberia.mx/og-image.jpg",
+            "url": "https://ambbarberia.mx/",
             "telephone": "+5214423643964",
             "address": {
                 "@type": "PostalAddress",
@@ -334,7 +334,7 @@ export const userSegments = [
         heroSubheadline: "Horarios de Sábados o Domingos ideales para no interferir con la escuela. Un ambiente sano y seguro.",
         cta: "Agenda Clase Muestra",
         ctaUrl: "https://wa.me/5214423643964?text=Hola,%20quiero%20ver%20el%20ambiente%20para%20mi%20hijo,%20me%20interesa%20una%20Clase%20Muestra",
-        image: "/images/IMG_5113.webp"
+        image: "/images/segmento-hijo.webp"
     },
     {
         id: "extra",
@@ -344,7 +344,7 @@ export const userSegments = [
         heroSubheadline: "Aprende Sábados o Domingos sin descuidar tu ocupación actual. Una habilidad rentable de por vida.",
         cta: "Agenda Clase Muestra",
         ctaUrl: "https://wa.me/5214423643964?text=Hola,%20me%20interesa%20la%20modalidad%20sabatina%20y%20quisiera%20una%20Clase%20Muestra",
-        image: "/images/pago por quincena.webp"
+        image: "/images/pago-quincenal.webp"
     },
     {
         id: "hobby",
@@ -354,6 +354,6 @@ export const userSegments = [
         heroSubheadline: "Comparte tiempo de calidad y ahorra en familia. Un arte que une y beneficia a tu hogar.",
         cta: "Agenda Clase Muestra",
         ctaUrl: "https://wa.me/5214423643964?text=Hola,%20me%20interesa%20aprender%20por%20hobby,%20quisiera%20agendar%20una%20Clase%20Muestra",
-        image: "/images/Imagen de WhatsApp 2025-05-26 a las 14.31.08_b411930b.webp"
+        image: "/images/galeria-5.webp"
     }
 ];

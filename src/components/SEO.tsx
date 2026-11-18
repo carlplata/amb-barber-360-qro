@@ -1,93 +1,52 @@
+import type { ReactNode } from 'react';
 import { Helmet } from 'react-helmet-async';
+
+const SITE_URL = 'https://ambbarberia.mx/';
+const SITE_NAME = 'AMB Barbería 360 Querétaro';
 
 interface SEOProps {
   title?: string;
   description?: string;
+  keywords?: string;
   canonical?: string;
   image?: string;
   type?: 'website' | 'article';
   schema?: Record<string, unknown>;
+  children?: ReactNode;
 }
 
 export const SEO = ({
   title = 'Curso de Barbería en Querétaro | 5 Certificaciones + Bolsa de Trabajo',
   description = 'Aprende Barbería en 3 meses o Sabatinos. 5 Certificaciones Oficiales, Bolsa de Trabajo y Especialización para Estilistas. ¡Clase Muestra Gratis en Querétaro!',
-  canonical = 'https://barberiaqueretaro.com', // TODO: Update with real domain
-  image = '/og-image.png',
+  keywords,
+  canonical = SITE_URL,
+  image = `${SITE_URL}og-image.jpg`,
   type = 'website',
   schema,
-  keywords = 'curso de barberia queretaro, escuela de barberia, curso de barberia sabatino, curso para estilistas, aprender barberia rapido, bolsa de trabajo barberia',
-  children
-}: SEOProps & { keywords?: string, children?: React.ReactNode }) => {
-  const siteTitle = 'Amb Barber 360 Qro';
-  const fullTitle = title === siteTitle ? siteTitle : `${title} | ${siteTitle}`;
+  children,
+}: SEOProps) => (
+  <Helmet>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {keywords && <meta name="keywords" content={keywords} />}
+    <link rel="canonical" href={canonical} />
+    {children}
 
-  // Default LocalBusiness Schema
-  const defaultSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    'name': 'Amb Barber 360 Qro',
-    'image': image,
-    '@id': canonical,
-    'url': canonical,
-    'telephone': '+5214423643964',
-    'address': {
-      '@type': 'PostalAddress',
-      'streetAddress': 'C. del Puente de Alvarado 102, Carretas',
-      'addressLocality': 'Santiago de Querétaro',
-      'postalCode': '76050',
-      'addressCountry': 'MX'
-    },
-    'geo': {
-      '@type': 'GeoCoordinates',
-      'latitude': 20.5944562,
-      'longitude': -100.3750202
-    },
-    'openingHoursSpecification': {
-      '@type': 'OpeningHoursSpecification',
-      'dayOfWeek': [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      'opens': '10:00',
-      'closes': '19:00'
-    },
-    'priceRange': '$$'
-  };
+    {/* Open Graph / Facebook / WhatsApp */}
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE_NAME} />
 
-  const jsonLd = schema ? { ...defaultSchema, ...schema } : defaultSchema;
+    {/* Twitter */}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
 
-  return (
-    <Helmet>
-      {/* Standard Metadata */}
-      <title>{fullTitle}</title>
-      <meta name="description" content={description} />
-      {keywords && <meta name="keywords" content={keywords} />}
-      <link rel="canonical" href={canonical} />
-      {children}
-
-      {/* Open Graph / Facebook */}
-      <meta property="og:type" content={type} />
-      <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={description} />
-      <meta property="og:image" content={image} />
-      <meta property="og:url" content={canonical} />
-      <meta property="og:site_name" content={siteTitle} />
-
-      {/* Twitter */}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={fullTitle} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={image} />
-
-      {/* Structured Data (JSON-LD) */}
-      <script type="application/ld+json">
-        {JSON.stringify(jsonLd)}
-      </script>
-    </Helmet>
-  );
-};
+    {/* Structured Data (JSON-LD) */}
+    {schema && <script type="application/ld+json">{JSON.stringify(schema)}</script>}
+  </Helmet>
+);

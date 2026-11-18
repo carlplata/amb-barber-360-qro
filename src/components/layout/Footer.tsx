@@ -149,10 +149,6 @@ export function Footer() {
                     <p className="text-neutral-600 text-xs">
                         © {currentYear} Asociación Mexicana de Barbería. Todos los derechos reservados.
                     </p>
-                    <div className="flex items-center space-x-6">
-                        <a href="#" className="text-neutral-600 text-xs hover:text-white transition-colors">Privacidad</a>
-                        <a href="#" className="text-neutral-600 text-xs hover:text-white transition-colors">Términos</a>
-                    </div>
                 </div>
             </div>
         </footer>

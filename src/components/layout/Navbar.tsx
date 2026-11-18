@@ -15,7 +15,7 @@ export function Navbar() {
                     <Link to="/" className="flex items-center space-x-2 sm:space-x-4 hover:opacity-80 transition-opacity" onClick={() => { window.scrollTo(0, 0); pixelTrackers.trackCTA("navbar", "Logo Home"); }}>
                         <div className="w-10 h-10 sm:w-14 sm:h-14 flex items-center justify-center p-1">
                             <img
-                                src="/lovable-uploads/ae0a782f-1452-445a-a992-875f288b3932.png"
+                                src="/images/brand/logo-amb.png"
                                 alt="AMB Logo"
                                 className="w-full h-full object-contain animate-glow"
                             />

@@ -18,12 +18,12 @@ export function LocationSection() {
                             <span className="text-sm font-bold uppercase tracking-wider">Ubicación Premium</span>
                         </div>
                         <h2 className="text-2xl sm:text-4xl font-bold font-heading uppercase tracking-tight mb-2 sm:mb-4">
-                            En el Corazón de Querétaro
+                            Frente a Los Arcos
                         </h2>
                         <h3 className="text-lg sm:text-2xl text-gray-200 font-medium mb-1">
                             C. del Puente de Alvarado 102, Carretas
                         </h3>
-                        <p className="text-gray-400 text-sm mb-6">CP 76050 • Frente a Los Arcos de Querétaro</p>
+                        <p className="text-gray-400 text-sm mb-6">CP 76050 • Col. Carretas, Querétaro</p>
 
                         <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start items-stretch sm:items-center">
                             <a

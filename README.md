@@ -1,73 +1,40 @@
-# Welcome to your Lovable project
+# AMB Barbería 360 Querétaro
 
-## Project info
+Landing page de la escuela de barbería de la **Asociación Mexicana de Barbería (AMB)** en Querétaro.
 
-**URL**: https://lovable.dev/projects/9ebb8503-d24b-457a-ab78-f4ad7d10d4fa
+- **Producción:** https://ambbarberia.mx
+- **Vercel:** https://amb-barber-360-qro.vercel.app
 
-## How can I edit this code?
+## Stack
 
-There are several ways of editing your application.
+React 18 + TypeScript, Vite, Tailwind CSS, componentes base de shadcn/ui (Radix), Framer Motion y Embla Carousel.
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/9ebb8503-d24b-457a-ab78-f4ad7d10d4fa) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Desarrollo local
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm install
+npm run dev      # http://localhost:8080  (en Windows también: start-server.bat)
+npm run build    # genera /dist
+npm run lint
 ```
 
-**Edit a file directly in GitHub**
+## Publicación
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Cada push a `main` se publica automáticamente en Vercel. Las ramas generan una URL de vista previa.
 
-**Use GitHub Codespaces**
+## Dónde editar
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+| Qué | Archivo |
+| --- | --- |
+| Textos, precios, FAQ, testimonios, galería, links y datos SEO (JSON-LD) | `src/data/landing-page.ts` |
+| Orden de las secciones | `src/pages/Home.tsx` |
+| Cada sección | `src/components/sections/` |
+| Navbar y footer (dirección, teléfono, horario) | `src/components/layout/` |
+| Eventos del Pixel de Meta | `src/lib/pixel.ts` |
+| Meta tags base, Pixel de Meta | `index.html` |
+| Imágenes | `public/images/` (logos y certificados en `public/images/brand/`) |
 
-## What technologies are used for this project?
+## Otras carpetas
 
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/9ebb8503-d24b-457a-ab78-f4ad7d10d4fa) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+- `docs/marketing/` — documentos de estrategia y copy (no forman parte del sitio).
+- `skills/` — instrucciones para agentes de IA (revisión de contenido y QA).
