@@ -34,6 +34,11 @@ interface TrackingParams {
  * Generic tracking function with safety checks and console logging for debugging
  */
 export function trackEvent(eventName: string, params?: TrackingParams, isCustom = true) {
+    // Defer tracking so it never delays the visual response to a click (INP)
+    setTimeout(() => sendEvent(eventName, params, isCustom), 0);
+}
+
+function sendEvent(eventName: string, params: TrackingParams | undefined, isCustom: boolean) {
     if (typeof fbq !== "undefined") {
         if (isCustom) {
             fbq("trackCustom", eventName, params);

@@ -18,36 +18,56 @@ import { MasterCoursesSection } from "@/components/sections/MasterCoursesSection
 import { ReadyToStartSection } from "@/components/sections/ReadyToStartSection";
 import { LocationSection } from "@/components/sections/LocationSection";
 
+// Static parts of the page are created once so picking a segment in the Hero
+// only re-renders the Hero and Testimonials (keeps clicks responsive).
+const seo = (
+    <SEO
+        title="Curso de Barbería Profesional en Querétaro | Aprende desde Cero - AMB"
+        description="Conviértete en barbero profesional con 5 certificaciones oficiales. Práctica real, horarios flexibles y bolsa de trabajo. ¡Agenda tu Clase Muestra en Querétaro hoy!"
+        keywords="mejor escuela de barbería en queretaro, cursos de barbería en queretaro, aprender barbería, certificación barbería, amb barber 360"
+        schema={schema}
+    >
+        <meta name="geo.region" content="MX-QUE" />
+        <meta name="geo.placename" content="Santiago de Querétaro" />
+    </SEO>
+);
+
+const middleSections = (
+    <>
+        <BenefitsSection />
+        <VideoSection />
+        <InscriptionSection />
+        <ModalitiesSection />
+        <PricingSection />
+        <CertificatesSection />
+        <FAQSection />
+    </>
+);
+
+const bottomSections = (
+    <>
+        <GallerySection />
+        <MasterCoursesSection />
+        <ReadyToStartSection />
+        <LocationSection />
+        <Footer />
+        <StickyCTA />
+    </>
+);
+
+const navbar = <Navbar />;
+
 const Home = () => {
     const [selectedId, setSelectedId] = useState<string | null>(null);
 
     return (
         <div className="min-h-screen bg-black">
-            <SEO
-                title="Curso de Barbería Profesional en Querétaro | Aprende desde Cero - AMB"
-                description="Conviértete en barbero profesional con 5 certificaciones oficiales. Práctica real, horarios flexibles y bolsa de trabajo. ¡Agenda tu Clase Muestra en Querétaro hoy!"
-                keywords="mejor escuela de barbería en queretaro, cursos de barbería en queretaro, aprender barbería, certificación barbería, amb barber 360"
-                schema={schema}
-            >
-                <meta name="geo.region" content="MX-QUE" />
-                <meta name="geo.placename" content="Santiago de Querétaro" />
-            </SEO>
-            <Navbar />
+            {seo}
+            {navbar}
             <Hero selectedId={selectedId} onSelect={setSelectedId} />
-            <BenefitsSection />
-            <VideoSection />
-            <InscriptionSection />
-            <ModalitiesSection />
-            <PricingSection />
-            <CertificatesSection />
-            <FAQSection />
+            {middleSections}
             <TestimonialsSection selectedId={selectedId} />
-            <GallerySection />
-            <MasterCoursesSection />
-            <ReadyToStartSection />
-            <LocationSection />
-            <Footer />
-            <StickyCTA />
+            {bottomSections}
         </div>
     );
 };

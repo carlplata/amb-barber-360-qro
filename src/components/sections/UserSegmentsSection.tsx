@@ -1,3 +1,4 @@
+import { startTransition } from "react";
 import { userSegments } from "@/data/landing-page";
 import { pixelTrackers } from "@/lib/pixel";
 
@@ -9,7 +10,8 @@ interface UserSegmentsSectionProps {
 export function UserSegmentsSection({ onSelect, selectedId }: UserSegmentsSectionProps) {
     const handleSelect = (id: string) => {
         pixelTrackers.trackSegment(id);
-        onSelect(id);
+        // Non-urgent update: lets the browser paint the click before re-rendering the page
+        startTransition(() => onSelect(id));
     };
 
     return (
