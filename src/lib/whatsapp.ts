@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { whatsappNumber, userSegments } from "@/data/landing-page";
+import { getRef } from "@/lib/attribution";
 
 /**
  * Único canal de conversión: WhatsApp oficial.
@@ -41,6 +42,7 @@ export function buildWhatsAppUrl(intent: WhatsAppIntent, segmentId: string | nul
     const parts: string[] = [intents[intent]];
     if (extra) parts.push(extra);
     if (segment) parts.push(`Mi objetivo: ${segment.title}.`);
+    parts.push(`(Ref: ${getRef()})`);
     return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(parts.join(" "))}`;
 }
 

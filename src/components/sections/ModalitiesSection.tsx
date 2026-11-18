@@ -25,7 +25,7 @@ export function ModalitiesSection() {
                 </div>
                 <div className="mt-6 sm:mt-8 text-center">
                     <p className="text-sm sm:text-lg text-gray-700 mb-4 sm:mb-6">
-                        🎯 Ambos cursos constan de 25 clases 100% prácticas, en Querétaro<br />
+                        🎯 Ambos cursos constan de 25 clases prácticas, incluido nuestro Módulo Emprendedor<br />
                         ⏱️ Tú eliges el ritmo: entre semana o fines de semana
                     </p>
                     <a href={horariosUrl} target="_blank" rel="noopener noreferrer" onClick={() => pixelTrackers.trackWhatsApp("modalities", "Consultar horarios")} className="bg-black text-yellow-400 px-6 py-3 sm:px-8 sm:py-4 rounded-lg font-bold text-base sm:text-lg hover:bg-gray-800 transition-transform hover:scale-105 font-heading uppercase inline-block">

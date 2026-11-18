@@ -1,3 +1,5 @@
+import { getRef } from "@/lib/attribution";
+
 declare function fbq(...args: unknown[]): void;
 declare function gtag(...args: unknown[]): void;
 
@@ -68,9 +70,9 @@ export function gaEvent(name: string, params?: Record<string, unknown>) {
 export const pixelTrackers = {
     // Lead / WhatsApp
     trackWhatsApp: (location: string, label: string) => {
-        trackEvent(PIXEL_EVENTS.LEAD, { location, label, type: "WhatsApp" }, false);
+        trackEvent(PIXEL_EVENTS.LEAD, { location, label, type: "WhatsApp", lead_ref: getRef() }, false);
         trackEvent(CUSTOM_EVENTS.WHATSAPP_CLICK, { location, label });
-        gaEvent("generate_lead", { method: "whatsapp", location, label });
+        gaEvent("generate_lead", { method: "whatsapp", location, label, lead_ref: getRef() });
     },
 
     // CTAs

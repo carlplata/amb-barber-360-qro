@@ -34,43 +34,51 @@ export const fallbackPrices: PricePlan[] = [
     { modality: "6 meses", plan: "Contado", price: 10500, label: "20% de descuento", detail: "Incluye inscripción y titulación", featured: true },
 ];
 
-/** Temario del curso Barbería 360° (según el Classroom "Curso Maestro en Orden"). */
+/** Temario del curso Barbería 360°: 25 clases (según el Classroom "Curso Maestro en Orden"). */
 export const curriculum = [
     {
         module: "Fundamentos",
-        classes: "Clases 1–3",
+        classes: "3 clases",
         icon: "📚",
         topics: ["Historia de la barbería y manejo de la silla", "Herramientas de trabajo y su uso", "Protocolo de servicio al cliente"],
     },
     {
         module: "Tijera y corte clásico",
-        classes: "Clases 4–6",
+        classes: "3 clases",
         icon: "✂️",
         topics: ["Corte a tijera seccionado", "Desvanecido a tijera", "Corte escolar clásico con máquina"],
     },
     {
-        module: "Barba y emprendimiento",
-        classes: "Clases 7–9",
+        module: "Barba",
+        classes: "2 clases",
         icon: "🧔",
-        topics: ["Tipos de barba, barba y ceja clásica", "Examen del primer bloque", "Proyecto empresarial: tu propia barbería"],
+        topics: ["Tipos de barba, barba y ceja clásica", "Examen del primer bloque"],
     },
     {
         module: "Cortes modernos",
-        classes: "Clases 10–14",
+        classes: "5 clases",
         icon: "💈",
         topics: ["Corte escolar moderno", "Mohicano / Mohawk", "Taper y barba desvanecida", "Examen del segundo bloque"],
     },
     {
         module: "Fades",
-        classes: "Clases 15–19",
+        classes: "5 clases",
         icon: "🔥",
         topics: ["Low, medium y high fade", "Barba y depilado con cera", "Examen del tercer bloque"],
     },
     {
         module: "Técnicas avanzadas",
-        classes: "Clases 20–23",
+        classes: "4 clases",
         icon: "🏆",
         topics: ["High taper desde cero", "Burst fade", "Corte con greca", "Barba con pigmento (black top)"],
+    },
+    {
+        module: "Módulo Emprendedor",
+        classes: "3 clases · exclusivo AMB",
+        icon: "🚀",
+        featured: true,
+        description: "Lo que ninguna otra escuela enseña: las bases para montar y hacer crecer tu propia barbería.",
+        topics: ["Proyecto empresarial: planea tu barbería", "Finanzas para barbería: precios, costos y ganancias", "Marketing para barbería: cómo conseguir y retener clientes"],
     },
 ];
 
@@ -357,7 +365,7 @@ export const userSegments = [
         title: "Quiero mi Negocio",
         icon: "💈",
         heroHeadline: "Lleva tu visión al siguiente nivel. Crea tu propia marca.",
-        heroSubheadline: "Fórmate como líder y empresario. 5 certificaciones que dan prestigio a tu futuro negocio.",
+        heroSubheadline: "Domina la técnica y aprende a montar tu barbería con nuestro Módulo Emprendedor: finanzas, marketing y proyecto empresarial.",
         cta: "Agenda Clase Muestra",
         image: "/images/segmento-estilista.webp"
     },
