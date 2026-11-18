@@ -115,7 +115,7 @@ export const galleryImages = [
 
 // URLs
 export const linktreeUrl = "https://linktr.ee/cursosamb";
-export const googleMapsUrl = "https://maps.app.goo.gl/4bSv9xjeH9fRfT9o9";
+export const googleMapsUrl = "https://maps.app.goo.gl/XxbPLHfATrTmCkpy9";
 
 export const schema = {
     "@context": "https://schema.org",
@@ -128,17 +128,17 @@ export const schema = {
             "telephone": "+5214423643964",
             "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "Av. Tecnológico Sur #4A, Local 09, Centro",
+                "streetAddress": "C. del Puente de Alvarado 102, Carretas",
                 "addressLocality": "Querétaro",
-                "postalCode": "76010",
+                "postalCode": "76050",
                 "addressCountry": "MX"
             },
             "geo": {
                 "@type": "GeoCoordinates",
-                "latitude": 20.59297,
-                "longitude": -100.38952
+                "latitude": 20.5944562,
+                "longitude": -100.3750202
             },
-            "hasMap": "https://maps.app.goo.gl/9d1y5Z9d6X7s8c7C9",
+            "hasMap": "https://maps.app.goo.gl/XxbPLHfATrTmCkpy9",
             "openingHoursSpecification": [
                 {
                     "@type": "OpeningHoursSpecification",
@@ -231,7 +231,7 @@ export const schema = {
                         "repeatFrequency": "Weekly",
                         "byDay": ["Monday", "Wednesday"]
                     },
-                    "location": "Querétaro, Centro"
+                    "location": "Querétaro, Carretas"
                 },
                 {
                     "@type": "CourseInstance",
@@ -242,7 +242,7 @@ export const schema = {
                         "repeatFrequency": "Weekly",
                         "byDay": ["Saturday", "Sunday"]
                     },
-                    "location": "Querétaro, Centro"
+                    "location": "Querétaro, Carretas"
                 }
             ],
             "offers": {

@@ -21,9 +21,9 @@ export function LocationSection() {
                             En el Corazón de Querétaro
                         </h2>
                         <h3 className="text-lg sm:text-2xl text-gray-200 font-medium mb-1">
-                            Av. Tecnológico Sur #4A, Centro
+                            C. del Puente de Alvarado 102, Carretas
                         </h3>
-                        <p className="text-gray-400 text-sm mb-6">CP 76010 • Centro Histórico de Querétaro</p>
+                        <p className="text-gray-400 text-sm mb-6">CP 76050 • Frente a Los Arcos de Querétaro</p>
 
                         <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start items-stretch sm:items-center">
                             <a
@@ -55,7 +55,7 @@ export function LocationSection() {
                     {/* Map - Compacted Height */}
                     <div className="w-full h-48 sm:h-80 lg:h-96 bg-gray-800 rounded-2xl overflow-hidden shadow-2xl border border-white/10 order-1 lg:order-2">
                         <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1867.2!2d-100.3951756!3d20.5900508!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d35ad46819eb6d%3A0x62913506148a0dd3!2sAMB%20Barberia%20360!5e0!3m2!1ses!2smx!4v1707490000000!5m2!1ses!2smx"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1867.2!2d-100.3750202!3d20.5944562!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d3452f56aa06ed%3A0xe8024753d4543c3d!2sAsociaci%C3%B3n%20Mexicana%20de%20Barber%C3%ADa!5e0!3m2!1ses!2smx!4v1707490000000!5m2!1ses!2smx"
                             width="100%"
                             height="100%"
                             style={{ border: 0 }}

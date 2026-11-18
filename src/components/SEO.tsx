@@ -33,15 +33,15 @@ export const SEO = ({
     'telephone': '+5214423643964',
     'address': {
       '@type': 'PostalAddress',
-      'streetAddress': 'Av. Tecnológico Sur #4A, Local 09, Centro',
+      'streetAddress': 'C. del Puente de Alvarado 102, Carretas',
       'addressLocality': 'Santiago de Querétaro',
-      'postalCode': '76010',
+      'postalCode': '76050',
       'addressCountry': 'MX'
     },
     'geo': {
       '@type': 'GeoCoordinates',
-      'latitude': 20.5880, // Approximate coords for Queretaro Centro, update if needed
-      'longitude': -100.3880
+      'latitude': 20.5944562,
+      'longitude': -100.3750202
     },
     'openingHoursSpecification': {
       '@type': 'OpeningHoursSpecification',

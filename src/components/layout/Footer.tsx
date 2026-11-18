@@ -67,7 +67,7 @@ export function Footer() {
                                         <li className="flex items-start space-x-3 group">
                                             <MapPin className="text-amber-500 mt-1 flex-shrink-0" size={16} />
                                             <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="text-neutral-400 text-sm hover:text-white transition-colors">
-                                                Av. Tecnológico Sur #4A, Local 09,<br />Col. Centro, Querétaro, Qro.
+                                                C. del Puente de Alvarado 102,<br />Col. Carretas, Querétaro, Qro.
                                             </a>
                                         </li>
                                         <li className="flex items-center space-x-3 group">
@@ -117,7 +117,7 @@ export function Footer() {
                                 <li className="flex items-start space-x-3 group">
                                     <MapPin className="text-amber-500 mt-1 flex-shrink-0 group-hover:text-amber-400 transition-colors" size={18} />
                                     <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="text-neutral-400 text-sm hover:text-white transition-colors leading-relaxed">
-                                        Av. Tecnológico Sur #4A, Local 09,<br />Col. Centro, Querétaro, Qro.
+                                        C. del Puente de Alvarado 102,<br />Col. Carretas, Querétaro, Qro.
                                     </a>
                                 </li>
                                 <li className="flex items-center space-x-3 group">
