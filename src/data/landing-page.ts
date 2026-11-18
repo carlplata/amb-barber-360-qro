@@ -34,53 +34,24 @@ export const fallbackPrices: PricePlan[] = [
     { modality: "6 meses", plan: "Contado", price: 10500, label: "20% de descuento", detail: "Incluye inscripción y titulación", featured: true },
 ];
 
-/** Temario del curso Barbería 360°: 25 clases (según el Classroom "Curso Maestro en Orden"). */
+/**
+ * Temario resumido: solo nombres de módulo (el detalle se comparte por WhatsApp,
+ * para no dar de más a la competencia).
+ */
 export const curriculum = [
-    {
-        module: "Fundamentos",
-        classes: "3 clases",
-        icon: "📚",
-        topics: ["Historia de la barbería y manejo de la silla", "Herramientas de trabajo y su uso", "Protocolo de servicio al cliente"],
-    },
-    {
-        module: "Tijera y corte clásico",
-        classes: "3 clases",
-        icon: "✂️",
-        topics: ["Corte a tijera seccionado", "Desvanecido a tijera", "Corte escolar clásico con máquina"],
-    },
-    {
-        module: "Barba",
-        classes: "2 clases",
-        icon: "🧔",
-        topics: ["Tipos de barba, barba y ceja clásica", "Examen del primer bloque"],
-    },
-    {
-        module: "Cortes modernos",
-        classes: "5 clases",
-        icon: "💈",
-        topics: ["Corte escolar moderno", "Mohicano / Mohawk", "Taper y barba desvanecida", "Examen del segundo bloque"],
-    },
-    {
-        module: "Fades",
-        classes: "5 clases",
-        icon: "🔥",
-        topics: ["Low, medium y high fade", "Barba y depilado con cera", "Examen del tercer bloque"],
-    },
-    {
-        module: "Técnicas avanzadas",
-        classes: "4 clases",
-        icon: "🏆",
-        topics: ["High taper desde cero", "Burst fade", "Corte con greca", "Barba con pigmento (black top)"],
-    },
-    {
-        module: "Módulo Emprendedor",
-        classes: "3 clases · exclusivo AMB",
-        icon: "🚀",
-        featured: true,
-        description: "Lo que ninguna otra escuela enseña: las bases para montar y hacer crecer tu propia barbería.",
-        topics: ["Proyecto empresarial: planea tu barbería", "Finanzas para barbería: precios, costos y ganancias", "Marketing para barbería: cómo conseguir y retener clientes"],
-    },
+    { module: "Fundamentos", icon: "📚" },
+    { module: "Tijera y corte clásico", icon: "✂️" },
+    { module: "Barba", icon: "🧔" },
+    { module: "Cortes modernos", icon: "💈" },
+    { module: "Fades", icon: "🔥" },
+    { module: "Técnicas avanzadas", icon: "🏆" },
 ];
+
+export const entrepreneurModule = {
+    module: "Módulo Emprendedor",
+    icon: "🚀",
+    description: "Exclusivo AMB: aprende las bases para montar y hacer crecer tu propia barbería.",
+};
 
 export const certificates = [
     { name: "BARBICIDE® Certification", image: "/images/brand/cert-barbicide.webp" },
