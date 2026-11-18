@@ -64,6 +64,8 @@ export function Hero({ selectedId, onSelect }: HeroProps) {
                     loop
                     muted
                     playsInline
+                    preload="auto"
+                    poster="/videos/hero-poster.webp"
                     onPlay={() => pixelTrackers.trackVideoPlay("Hero Background")}
                     className="w-full h-full object-cover opacity-80 grayscale-[10%]"
                 >
