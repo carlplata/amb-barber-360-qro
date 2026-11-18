@@ -4,9 +4,10 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { whatsappNumber } from "@/data/landing-page";
 
-const LAST_UPDATE = "17 de noviembre de 2026";
+const LAST_UPDATE = "18 de noviembre de 2026";
 const ADDRESS = "C. del Puente de Alvarado 102, Col. Carretas, C.P. 76050, Santiago de Querétaro, Qro.";
 const PHONE = "442 364 3964";
+const EMAIL = "soybarberoamb@gmail.com";
 
 /**
  * Aviso de privacidad integral (LFPDPPP 2025).
@@ -26,7 +27,8 @@ const PrivacyNotice = () => (
 
             <h2>1. Responsable</h2>
             <p>
-                La Asociación Mexicana de Barbería (en adelante, "AMB"), con domicilio en {ADDRESS}, es responsable del
+                AMB, S.A. de C.V. (en adelante, "AMB"), que opera la escuela Asociación Mexicana de Barbería, con
+                domicilio en {ADDRESS}, es responsable del
                 tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en
                 Posesión de los Particulares.
             </p>
@@ -60,7 +62,8 @@ const PrivacyNotice = () => (
                 <li>Usar tu testimonio o imagen en nuestros medios, solo si nos das tu autorización expresa.</li>
             </ul>
             <p>
-                Si no quieres que usemos tus datos para las finalidades adicionales, avísanos por WhatsApp al {PHONE}.
+                Si no quieres que usemos tus datos para las finalidades adicionales, escríbenos a{" "}
+                <a className="text-primary underline" href={`mailto:${EMAIL}`}>{EMAIL}</a> o por WhatsApp al {PHONE}.
                 Negarte no afecta tu inscripción ni el servicio que recibes.
             </p>
 
@@ -86,7 +89,8 @@ const PrivacyNotice = () => (
             <h2>6. Tus derechos (ARCO) y revocación del consentimiento</h2>
             <p>
                 Tienes derecho a acceder a tus datos, rectificarlos, cancelarlos u oponerte a su uso, así como a revocar tu
-                consentimiento. Para ejercerlos, envía tu solicitud por WhatsApp al{" "}
+                consentimiento. Para ejercerlos, envía tu solicitud al correo{" "}
+                <a className="text-primary underline" href={`mailto:${EMAIL}`}>{EMAIL}</a>, por WhatsApp al{" "}
                 <a className="text-primary underline" href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener noreferrer">{PHONE}</a>{" "}
                 o entrégala por escrito en nuestro domicilio, indicando tu nombre, el derecho que quieres ejercer y una
                 identificación. Te responderemos en un plazo máximo de 20 días hábiles.
