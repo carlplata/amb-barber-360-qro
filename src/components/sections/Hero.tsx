@@ -2,11 +2,12 @@ import { useEffect } from "react";
 import { Star } from "lucide-react";
 import { userSegments, googleReviews } from "@/data/landing-page";
 import { pixelTrackers } from "@/lib/pixel";
-import { useSelectedSegment, buildWhatsAppUrl } from "@/lib/whatsapp";
+import { useWa, buildWhatsAppUrl } from "@/lib/whatsapp";
 import { UserSegmentsSection } from "@/components/sections/UserSegmentsSection";
 
 export function Hero() {
-    const selectedId = useSelectedSegment();
+    const wa = useWa();
+    const selectedId = wa.segmentId;
 
     // Auto-scroll to title on selection change (for mobile feedback loop)
     useEffect(() => {
@@ -30,10 +31,10 @@ export function Hero() {
 
     const subheadline = activeSegment
         ? activeSegment.heroSubheadline
-        : "El curso más completo con 5 certificaciones oficiales y 90% de práctica real.";
+        : "Curso con RVOE y STPS, 5 certificaciones y 90% de práctica con modelos reales.";
 
     const ctaText = activeSegment ? activeSegment.cta : "Agenda tu Clase Muestra Gratis";
-    const ctaLink = buildWhatsAppUrl("claseMuestra", selectedId);
+    const ctaLink = buildWhatsAppUrl("claseMuestra", wa);
 
     const handlePrimaryClick = () => {
         pixelTrackers.trackWhatsApp("hero", ctaText);
@@ -99,7 +100,7 @@ export function Hero() {
                     <a href={ctaLink} target="_blank" rel="noopener noreferrer" onClick={handlePrimaryClick} className="w-full sm:w-auto btn-primary h-12 text-base shadow-xl hover:shadow-2xl text-center whitespace-nowrap">
                         {ctaText}
                     </a>
-                    <a href={buildWhatsAppUrl("asesor", selectedId)} target="_blank" rel="noopener noreferrer" onClick={() => pixelTrackers.trackWhatsApp("hero", "Hablar con asesor")} className="w-full sm:w-auto btn-outline h-12 text-base text-center whitespace-nowrap">
+                    <a href={buildWhatsAppUrl("asesor", wa)} target="_blank" rel="noopener noreferrer" onClick={() => pixelTrackers.trackWhatsApp("hero", "Hablar con asesor")} className="w-full sm:w-auto btn-outline h-12 text-base text-center whitespace-nowrap">
                         Hablar con asesor
                     </a>
                 </div>

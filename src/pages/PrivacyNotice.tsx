@@ -16,7 +16,7 @@ const EMAIL = "soybarberoamb@gmail.com";
 const PrivacyNotice = () => (
     <div className="min-h-screen bg-black text-white">
         <Helmet>
-            <title>Aviso de Privacidad | AMB Barbería 360 Querétaro</title>
+            <title>Aviso de Privacidad | AMB Asociación Mexicana de Barbería</title>
             <meta name="robots" content="noindex, follow" />
             <link rel="canonical" href="https://ambbarberia.mx/aviso-de-privacidad" />
         </Helmet>

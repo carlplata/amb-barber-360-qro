@@ -14,9 +14,19 @@ React 18 + TypeScript, Vite, Tailwind CSS, componentes base de shadcn/ui (Radix)
 ```sh
 npm install
 npm run dev      # http://localhost:8080  (en Windows también: start-server.bat)
-npm run build    # genera /dist
+npm run build    # genera /dist con el HTML de cada página pre-generado
 npm run lint
 ```
+
+## SEO, GEO y AEO
+
+- **HTML pre-generado:** `npm run build` compila la app y luego `scripts/prerender.mjs` genera el HTML completo
+  de cada ruta (`src/routes.ts`), el `404.html` y el `sitemap.xml`. Así Google y las IAs (ChatGPT, Claude,
+  Perplexity), que no ejecutan JavaScript, leen todo el contenido. El navegador "hidrata" ese HTML.
+- **Datos estructurados:** `src/lib/schema.ts` (organización, curso, FAQ, migas de pan). Un solo nombre:
+  "AMB Asociación Mexicana de Barbería". `sameAs` solo lleva perfiles propios.
+- **Página nueva:** agrégala en `src/routes.ts`, en `src/data/site-links.ts` (footer) y en `public/llms.txt`.
+- **Para IAs:** `public/llms.txt` y `public/robots.txt`.
 
 ## Publicación
 

@@ -1,4 +1,4 @@
-import { getRef } from "@/lib/attribution";
+import { getRef } from "@/lib/whatsapp";
 
 declare function fbq(...args: unknown[]): void;
 declare function gtag(...args: unknown[]): void;

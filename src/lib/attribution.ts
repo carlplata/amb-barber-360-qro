@@ -62,22 +62,17 @@ function read(): StoredRef | null {
     }
 }
 
-let current: string | null = null;
-
-/** Se llama una vez al cargar la página. Un origen nuevo reemplaza al anterior (último clic). */
-export function initAttribution() {
+/**
+ * Detecta el origen de esta visita; si no hay uno nuevo, usa el guardado (30 días).
+ * Un origen nuevo reemplaza al anterior (último clic). Solo en el navegador.
+ */
+export function detectRef(): string {
     const detected = detect();
     if (detected) {
-        current = detected;
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify({ ref: detected, savedAt: Date.now() }));
         } catch { /* modo privado: solo en memoria */ }
-    } else {
-        current = read()?.ref ?? null;
+        return detected;
     }
-}
-
-/** Código corto para el mensaje; "web" si llegó directo. */
-export function getRef(): string {
-    return current ?? "web";
+    return read()?.ref ?? "web";
 }

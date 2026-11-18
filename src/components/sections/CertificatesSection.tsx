@@ -12,7 +12,7 @@ export function CertificatesSection() {
                         Certificaciones Oficiales
                     </h2>
                     <p className="text-gray-400 text-base sm:text-xl max-w-2xl mx-auto font-light">
-                        Tu carrera respaldada por los líderes de la industria.
+                        Curso con RVOE y registro ante la STPS, respaldado por los líderes de la industria.
                     </p>
                 </div>
 

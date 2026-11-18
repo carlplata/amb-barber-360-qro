@@ -4,7 +4,7 @@ export const whatsappBaseUrl = `https://wa.me/${whatsappNumber}`;
 export const benefits = [
     { icon: "✂️", title: "Más Práctica que Nadie", description: "Entrenamiento práctico intensivo para dominar el oficio" },
     { icon: "🧑‍🏫", title: "Instructores Expertos", description: "Aprende de los mejores barberos de Querétaro" },
-    { icon: "🏅", title: "5 Certificaciones Oficiales", description: "Tu título con valor curricular real" },
+    { icon: "🏅", title: "Validez Oficial", description: "Curso con RVOE y STPS, más 5 certificaciones" },
     { icon: "💼", title: "Conecta con Empleo", description: "Acceso directo a las mejores barberías" },
     { icon: "📦", title: "Tu Equipo al Mejor Precio", description: "Descuentos de por vida en herramientas" },
     { icon: "📍", title: "Ubicación Premium", description: "A un paso de Los Arcos de Querétaro" },
@@ -72,35 +72,59 @@ export const masterCourses = [
     { title: "Fades Modernos (Ideal Estilistas)", icon: "🔥", image: "/images/fades.webp" },
 ];
 
+/**
+ * Preguntas frecuentes. Se muestran en la página y se publican como FAQPage (schema),
+ * así que cada respuesta empieza con el dato concreto: es lo que citan Google y las IAs.
+ */
 export const faqs = [
     {
+        question: "¿Cuánto cuesta el curso de barbería en AMB?",
+        answer: "Desde $360 pesos por clase. La inscripción es de $2,000 e incluye mandil de cuero, manual técnico y precios de distribuidor en herramienta de por vida. Puedes pagar por clase, quincenal, mensual o de contado con 20% de descuento; consulta los planes vigentes en la sección de precios.",
+    },
+    {
+        question: "¿Cuánto dura el curso y qué horarios tiene?",
+        answer: "Son 25 clases en dos modalidades: intensiva de 3 meses, con 2 clases por semana (lunes y miércoles, o martes y jueves), o de 6 meses, con 1 clase por semana en sábado o domingo. El contenido es el mismo en ambas.",
+    },
+    {
+        question: "¿El curso tiene validez oficial?",
+        answer: "Sí. El curso cuenta con RVOE y registro ante la STPS. Además obtienes el diploma de la Asociación Mexicana de Barbería (AMB), la certificación de higiene Barbicide®, la constancia de la Fundación Carlos Slim y el certificado de Amos Academy.",
+    },
+    {
         question: "¿Necesito experiencia previa para inscribirme?",
-        answer: "No, en absoluto. Nuestro curso de barbería desde cero está diseñado para convertirte en profesional sin experiencia previa. Somos la opción #1 en Querétaro para principiantes."
-    },
-    {
-        question: "Soy estilista, ¿necesito el curso completo?",
-        answer: "Sí. La barbería es una disciplina técnica distinta al estilismo. Necesitas dominar desde cero el uso avanzado de máquinas (clippers), geometría craneal masculina y perfilado de barba. Un curso sencillo de actualización dejaría huecos en tu técnica base."
-    },
-    {
-        question: "¿Cuál es la diferencia entre el curso de 3 y 6 meses?",
-        answer: "El contenido académico y práctico es exactamente el mismo (25 clases). La diferencia es la intensidad: el curso de 3 meses requiere asistir 2 días entre semana, mientras que el de 6 meses es ideal para quienes trabajan o estudian, asistiendo solo un día el fin de semana."
+        answer: "No. El curso empieza desde cero: aprendes el uso de herramientas, cortes clásicos y modernos, fades y barba, con práctica en modelos reales.",
     },
     {
         question: "¿Las prácticas son con modelos reales?",
-        answer: "Sí. A diferencia de otras escuelas que usan cabezas de maniquí, en AMB garantizamos prácticas con modelos reales desde las primeras semanas. Esto te da la confianza y experiencia real que necesitas para trabajar."
+        answer: "Sí. Practicas con modelos reales desde las primeras semanas, no solo con cabezas de maniquí, en grupos de máximo 15 alumnos.",
     },
     {
-        question: "¿Tienen bolsa de trabajo?",
-        answer: "Sí, tenemos convenios con las mejores barberías de Querétaro y una bolsa de trabajo activa. Muchos de nuestros alumnos consiguen empleo incluso antes de graduarse gracias a la calidad de su portafolio."
-    },
-    {
-        question: "¿Qué certificaciones obtendré?",
-        answer: "Obtendrás un diploma oficial de la Asociación Mexicana de Barbería (AMB), certificados internacionales de higiene Barbicide®, constancia de Fundación Carlos Slim y certificado de Amos Academy."
+        question: "¿Dónde está la escuela?",
+        answer: "En C. del Puente de Alvarado 102, Col. Carretas, C.P. 76050, Santiago de Querétaro, frente a Los Arcos. La escuela está en el tercer piso del mismo edificio que El Patrón Barbería Arcos; hay valet parking y un parque a la vuelta con espacio para estacionarse.",
     },
     {
         question: "¿Cuál es la edad mínima para inscribirse?",
-        answer: "¡La barbería no tiene edad! Puedes estudiar con nosotros desde los 13 años. Es un oficio excelente para jóvenes que buscan desarrollar una habilidad productiva y creativa."
-    }
+        answer: "Desde los 13 años. Los alumnos menores de edad se inscriben con autorización de su madre, padre o tutor; la modalidad de fin de semana es la más cómoda para quienes estudian.",
+    },
+    {
+        question: "Soy estilista, ¿necesito el curso completo?",
+        answer: "Sí. La barbería es una disciplina distinta al estilismo: necesitas dominar máquinas, desvanecidos y perfilado de barba desde la base. Muchas estilistas toman el curso completo para atender también a clientes hombres.",
+    },
+    {
+        question: "¿Tienen bolsa de trabajo?",
+        answer: "Sí. Tenemos bolsa de trabajo activa y convenios con barberías de Querétaro, y muchos alumnos empiezan a trabajar al terminar el curso.",
+    },
+    {
+        question: "¿Enseñan a abrir mi propia barbería?",
+        answer: "Sí. El curso incluye el Módulo Emprendedor, exclusivo de AMB, con las bases para montar y hacer crecer tu propia barbería.",
+    },
+    {
+        question: "¿Puedo tomar una clase muestra antes de inscribirme?",
+        answer: "Sí, la clase muestra es gratis y sin compromiso. Agéndala por WhatsApp al 442 364 3964.",
+    },
+    {
+        question: "¿Qué formas de pago aceptan?",
+        answer: "Tarjetas de crédito y débito y pago en efectivo, a través de Mercado Pago.",
+    },
 ];
 
 export const testimonials = [
@@ -143,183 +167,8 @@ export const googleReviews = {
 };
 export const googleMapsUrl = "https://maps.app.goo.gl/XxbPLHfATrTmCkpy9";
 
-export const schema = {
-    "@context": "https://schema.org",
-    "@graph": [
-        {
-            "@type": "LocalBusiness",
-            "name": "AMB Barbería 360 Querétaro",
-            "image": "https://ambbarberia.mx/og-image.jpg",
-            "url": "https://ambbarberia.mx/",
-            "telephone": "+5214423643964",
-            "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "C. del Puente de Alvarado 102, Carretas",
-                "addressLocality": "Querétaro",
-                "postalCode": "76050",
-                "addressCountry": "MX"
-            },
-            "geo": {
-                "@type": "GeoCoordinates",
-                "latitude": 20.5944562,
-                "longitude": -100.3750202
-            },
-            "hasMap": "https://maps.app.goo.gl/XxbPLHfATrTmCkpy9",
-            "openingHoursSpecification": [
-                {
-                    "@type": "OpeningHoursSpecification",
-                    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                    "opens": "10:00",
-                    "closes": "19:00"
-                },
-                {
-                    "@type": "OpeningHoursSpecification",
-                    "dayOfWeek": ["Saturday", "Sunday"],
-                    "opens": "08:00",
-                    "closes": "16:00"
-                }
-            ],
-            "priceRange": "$$"
-        },
-        {
-            "@type": "Course",
-            "name": "Curso de Barbería Profesional + 5 Certificaciones",
-            "description": "Curso práctico de barbería desde cero en Querétaro. Incluye 5 certificaciones oficiales (AMB, Barbicide, Carlos Slim), kit de inicio y bolsa de trabajo.",
-            "provider": {
-                "@type": "Organization",
-                "name": "Asociación Mexicana de Barbería (AMB)",
-                "sameAs": [
-                    "https://instagram.com/asociacionmexicanadebarberia",
-                    "https://facebook.com/asociacionmexicanadebarberia",
-                    "https://www.barbicide.com/",
-                    "https://fundacioncarlosslim.org/"
-                ]
-            },
-            "educationalCredentialAwarded": [
-                {
-                    "@type": "EducationalOccupationalCredential",
-                    "name": "Diploma AMB (Validez Oficial)",
-                    "credentialCategory": "Professional Certification"
-                },
-                {
-                    "@type": "EducationalOccupationalCredential",
-                    "name": "Certificación Internacional Barbicide (Higiene)",
-                    "url": "https://www.barbicide.com/certification/",
-                    "credentialCategory": "Health & Safety Certification"
-                },
-                {
-                    "@type": "EducationalOccupationalCredential",
-                    "name": "Constancia Fundación Carlos Slim",
-                    "url": "https://aprende.org/",
-                    "credentialCategory": "Completion Certificate"
-                },
-                {
-                    "@type": "EducationalOccupationalCredential",
-                    "name": "Certificado Amos Academy"
-                }
-            ],
-            "about": [
-                "Corte con tijera y máquina",
-                "Fades y desvanecidos modernos",
-                "Ritual de toallas calientes",
-                "Diseño de barba y bigote",
-                "Administración de barbería"
-            ],
-            "mentions": [
-                {
-                    "@type": "Organization",
-                    "name": "Barbicide",
-                    "url": "https://www.barbicide.com/"
-                },
-                {
-                    "@type": "Organization",
-                    "name": "Fundación Carlos Slim",
-                    "url": "https://fundacioncarlosslim.org/"
-                },
-                {
-                    "@type": "Organization",
-                    "name": "Andis",
-                    "url": "https://andis.com/"
-                },
-                {
-                    "@type": "Organization",
-                    "name": "Wahl",
-                    "url": "https://wahlpro.com/"
-                }
-            ],
-            "hasCourseInstance": [
-                {
-                    "@type": "CourseInstance",
-                    "name": "Modalidad Intensiva (3 Meses)",
-                    "courseMode": "OnSite",
-                    "courseSchedule": {
-                        "@type": "Schedule",
-                        "repeatFrequency": "Weekly",
-                        "byDay": ["Monday", "Wednesday"]
-                    },
-                    "location": "Querétaro, Carretas"
-                },
-                {
-                    "@type": "CourseInstance",
-                    "name": "Modalidad Fines de Semana semestral (6 Meses)",
-                    "courseMode": "OnSite",
-                    "courseSchedule": {
-                        "@type": "Schedule",
-                        "repeatFrequency": "Weekly",
-                        "byDay": ["Saturday", "Sunday"]
-                    },
-                    "location": "Querétaro, Carretas"
-                }
-            ],
-            "offers": {
-                "@type": "Offer",
-                "category": "Paid",
-                "price": "2000",
-                "priceCurrency": "MXN",
-                "url": "https://wa.me/5214423643964",
-                "availability": "https://schema.org/InStock",
-                "validFrom": "2024-01-01"
-            }
-        },
-        {
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "¿Necesito experiencia previa?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "No, nuestro curso está diseñado para principiantes. Empezamos desde cero absoluto."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "¿Cuál es la duración del curso?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Puedes elegir entre la modalidad de 3 meses (clases entre semana) o 6 meses (fines de semana). Ambos cubren el mismo temario práctico."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "¿Entregan certificado oficial?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Sí, entregamos 5 certificaciones, incluyendo Barbicide, AMB y constancia con validez curricular avalada por la Fundación Carlos Slim."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "¿Incluye material?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Con tu inscripción recibes un mandil profesional de cuero y acceso a precios de distribuidor para comprar tus máquinas y herramientas."
-                    }
-                }
-            ]
-        }
-    ]
-};
+// Datos estructurados (JSON-LD): ver src/lib/schema.ts
+
 
 export const userSegments = [
     {

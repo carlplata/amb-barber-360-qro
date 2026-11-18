@@ -1,6 +1,7 @@
 import { Instagram, Facebook, MapPin, Phone, Clock, ExternalLink, ChevronRight, ChevronDown } from "lucide-react";
 import { TiktokIcon } from "@/components/icons/TiktokIcon";
 import { googleMapsUrl } from "@/data/landing-page";
+import { courseLinks, guideLinks } from "@/data/site-links";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { pixelTrackers } from "@/lib/pixel";
 
@@ -143,6 +144,26 @@ export function Footer() {
                                 <PaymentContent />
                             </div>
                         </div>
+                    </div>
+                </div>
+
+                {/* Cursos y guías: enlaces internos (SEO) */}
+                <div className="grid sm:grid-cols-2 gap-6 pt-8 mt-8 border-t border-white/5 text-sm">
+                    <div>
+                        <p className="font-heading font-bold text-white mb-3">Cursos</p>
+                        <ul className="space-y-2">
+                            {courseLinks.map((l) => (
+                                <li key={l.href}><a href={l.href} className="text-neutral-400 hover:text-amber-500 transition-colors">{l.label}</a></li>
+                            ))}
+                        </ul>
+                    </div>
+                    <div>
+                        <p className="font-heading font-bold text-white mb-3">Guías</p>
+                        <ul className="space-y-2">
+                            {guideLinks.map((l) => (
+                                <li key={l.href}><a href={l.href} className="text-neutral-400 hover:text-amber-500 transition-colors">{l.label}</a></li>
+                            ))}
+                        </ul>
                     </div>
                 </div>
 

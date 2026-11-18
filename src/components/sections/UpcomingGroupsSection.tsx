@@ -2,7 +2,7 @@ import { CalendarDays, Clock, Users } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { pixelTrackers } from "@/lib/pixel";
 import { useSheetTab, isYes, type SheetRow } from "@/lib/sheet";
-import { useSelectedSegment, buildWhatsAppUrl, useWhatsAppUrl } from "@/lib/whatsapp";
+import { useWa, buildWhatsAppUrl, useWhatsAppUrl } from "@/lib/whatsapp";
 
 interface Group {
     modality: string;
@@ -45,7 +45,7 @@ function toGroups(rows: SheetRow[]): Group[] {
 const dateFmt = new Intl.DateTimeFormat("es-MX", { weekday: "long", day: "numeric", month: "long" });
 
 export function UpcomingGroupsSection() {
-    const segmentId = useSelectedSegment();
+    const wa = useWa();
     const horariosUrl = useWhatsAppUrl("horarios");
     const { data: groups } = useSheetTab<Group[]>("Grupos", toGroups, []);
 
@@ -64,7 +64,7 @@ export function UpcomingGroupsSection() {
                             const startText = dateFmt.format(g.start);
                             const url = buildWhatsAppUrl(
                                 "apartarLugar",
-                                segmentId,
+                                wa,
                                 `Me interesa el grupo ${g.modality} que inicia el ${startText}.`
                             );
                             return (

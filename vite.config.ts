@@ -9,6 +9,10 @@ export default defineConfig({
     port: 8080,
   },
   plugins: [react()],
+  // El build SSR (solo para pre-generar HTML) empaqueta todas las dependencias.
+  ssr: {
+    noExternal: true,
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

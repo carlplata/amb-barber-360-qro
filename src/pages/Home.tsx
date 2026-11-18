@@ -1,5 +1,5 @@
 import { SEO } from "@/components/SEO";
-import { schema } from "@/data/landing-page";
+import { homeSchema } from "@/lib/schema";
 import { StickyCTA } from "@/components/ui/StickyCTA";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -23,10 +23,9 @@ import { CurriculumSection } from "@/components/sections/CurriculumSection";
 // se actualizan solas con useSelectedSegment (mantiene los clics rápidos).
 const seo = (
     <SEO
-        title="Curso de Barbería Profesional en Querétaro | Aprende desde Cero - AMB"
-        description="Conviértete en barbero profesional con 5 certificaciones oficiales. Práctica real, horarios flexibles y bolsa de trabajo. ¡Agenda tu Clase Muestra en Querétaro hoy!"
-        keywords="mejor escuela de barbería en queretaro, cursos de barbería en queretaro, aprender barbería, certificación barbería, amb barber 360"
-        schema={schema}
+        title="Curso de Barbería en Querétaro con RVOE y STPS | AMB"
+        description="Escuela de barbería en Querétaro con RVOE y STPS: 25 clases desde cero, práctica con modelos reales y Módulo Emprendedor. Desde $360 por clase. Clase muestra gratis."
+        schema={homeSchema}
     >
         <meta name="geo.region" content="MX-QUE" />
         <meta name="geo.placename" content="Santiago de Querétaro" />

@@ -1,13 +1,21 @@
-import { createRoot } from 'react-dom/client'
-import { HelmetProvider } from 'react-helmet-async';
-import App from './App.tsx'
-import './index.css'
-import { initAttribution } from './lib/attribution'
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
+import App from "./App.tsx";
+import "./index.css";
 
-initAttribution()
-
-createRoot(document.getElementById('root')!).render(
+const container = document.getElementById("root")!;
+const app = (
   <HelmetProvider>
-    <App />
-  </HelmetProvider>,
-)
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </HelmetProvider>
+);
+
+// En producción el HTML ya viene pre-generado: se hidrata. En desarrollo se monta desde cero.
+if (container.hasChildNodes()) {
+  hydrateRoot(container, app);
+} else {
+  createRoot(container).render(app);
+}

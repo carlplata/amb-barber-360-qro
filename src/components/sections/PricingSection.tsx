@@ -3,7 +3,7 @@ import { modalities, fallbackPrices, type PricePlan } from "@/data/landing-page"
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { pixelTrackers } from "@/lib/pixel";
 import { useSheetTab, isYes, type SheetRow } from "@/lib/sheet";
-import { useSelectedSegment, buildWhatsAppUrl } from "@/lib/whatsapp";
+import { useWa, buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const mxn = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 });
 
@@ -23,9 +23,9 @@ function toPlans(rows: SheetRow[]): PricePlan[] {
     return plans.length ? plans : fallbackPrices;
 }
 
-export function PricingSection() {
-    const [selected, setSelected] = useState(0); // 0 = 3 meses, 1 = 6 meses
-    const segmentId = useSelectedSegment();
+export function PricingSection({ initialModality = 0 }: { initialModality?: 0 | 1 }) {
+    const [selected, setSelected] = useState<number>(initialModality); // 0 = 3 meses, 1 = 6 meses
+    const wa = useWa();
     const { data: plans } = useSheetTab("Precios", toPlans, fallbackPrices);
 
     const modality = modalities[selected];
@@ -79,7 +79,7 @@ export function PricingSection() {
                     {visible.map((p) => {
                         const url = buildWhatsAppUrl(
                             "apartarLugar",
-                            segmentId,
+                            wa,
                             `Me interesa el plan ${p.plan} (${mxn.format(p.price)}) de la modalidad ${modality.title}.`
                         );
                         return (

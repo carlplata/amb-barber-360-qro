@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Helmet } from 'react-helmet-async';
 
 const SITE_URL = 'https://ambbarberia.mx/';
-const SITE_NAME = 'AMB Barbería 360 Querétaro';
+const SITE_NAME = 'AMB Asociación Mexicana de Barbería';
 
 interface SEOProps {
   title?: string;
@@ -39,6 +39,7 @@ export const SEO = ({
     <meta property="og:image" content={image} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="es_MX" />
 
     {/* Twitter */}
     <meta name="twitter:card" content="summary_large_image" />

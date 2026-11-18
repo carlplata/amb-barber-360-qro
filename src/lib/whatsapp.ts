@@ -1,18 +1,26 @@
 import { useSyncExternalStore } from "react";
 import { whatsappNumber, userSegments } from "@/data/landing-page";
-import { getRef } from "@/lib/attribution";
+import { detectRef } from "@/lib/attribution";
 
 /**
  * Único canal de conversión: WhatsApp oficial.
- * El objetivo que el visitante elige en el Hero se guarda aquí y se agrega
- * al mensaje de TODOS los botones, para que el asesor sepa qué ofrecer.
+ * Estado compartido por todos los botones:
+ *  - segmentId: el objetivo que el visitante eligió en el Hero.
+ *  - ref: de qué anuncio o sitio llegó (ver lib/attribution.ts).
+ * Arranca igual en el servidor y en el navegador ("web", sin objetivo) para que el HTML
+ * pre-generado coincida; startWhatsAppTracking() lo actualiza al cargar la página.
  */
+export interface WaState {
+    segmentId: string | null;
+    ref: string;
+}
 
-let selectedSegmentId: string | null = null;
+const initial: WaState = { segmentId: null, ref: "web" };
+let state: WaState = initial;
 const listeners = new Set<() => void>();
 
-export function setSelectedSegment(id: string | null) {
-    selectedSegmentId = id;
+function setState(patch: Partial<WaState>) {
+    state = { ...state, ...patch };
     listeners.forEach((l) => l());
 }
 
@@ -21,8 +29,23 @@ function subscribe(listener: () => void) {
     return () => listeners.delete(listener);
 }
 
+/** Se llama una vez en el navegador, después de hidratar. */
+export function startWhatsAppTracking() {
+    setState({ ref: detectRef() });
+}
+
+export function setSelectedSegment(id: string | null) {
+    setState({ segmentId: id });
+}
+
+export const getRef = () => state.ref;
+
+export function useWa(): WaState {
+    return useSyncExternalStore(subscribe, () => state, () => initial);
+}
+
 export function useSelectedSegment() {
-    return useSyncExternalStore(subscribe, () => selectedSegmentId, () => null);
+    return useWa().segmentId;
 }
 
 /** Mensajes según lo que el visitante quiere hacer. */
@@ -37,17 +60,16 @@ const intents = {
 
 export type WhatsAppIntent = keyof typeof intents;
 
-export function buildWhatsAppUrl(intent: WhatsAppIntent, segmentId: string | null, extra?: string) {
-    const segment = segmentId ? userSegments.find((s) => s.id === segmentId) : null;
+export function buildWhatsAppUrl(intent: WhatsAppIntent, wa: WaState, extra?: string) {
+    const segment = wa.segmentId ? userSegments.find((s) => s.id === wa.segmentId) : null;
     const parts: string[] = [intents[intent]];
     if (extra) parts.push(extra);
     if (segment) parts.push(`Mi objetivo: ${segment.title}.`);
-    parts.push(`(Ref: ${getRef()})`);
+    parts.push(`(Ref: ${wa.ref})`);
     return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(parts.join(" "))}`;
 }
 
-/** Hook para componentes: el link se actualiza solo al elegir un objetivo. */
+/** Hook para componentes: el link se actualiza solo al elegir objetivo o detectar origen. */
 export function useWhatsAppUrl(intent: WhatsAppIntent, extra?: string) {
-    const segmentId = useSelectedSegment();
-    return buildWhatsAppUrl(intent, segmentId, extra);
+    return buildWhatsAppUrl(intent, useWa(), extra);
 }
