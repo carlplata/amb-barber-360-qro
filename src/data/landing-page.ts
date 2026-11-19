@@ -127,29 +127,6 @@ export const faqs = [
     },
 ];
 
-export const testimonials = [
-    // Negocio
-    { name: "Juan Zamudio", text: "Busqué la mejor escuela de barbería en Querétaro y AMB superó mis expectativas. Hoy tengo mi propia barbería.", rating: 5, image: "/images/segmento-empleo.webp", role: "Dueño de Barbería (Egresado)", segments: ["negocio"] },
-    { name: "Carlos M.", text: "La asesoría para abrir mi local fue clave. No solo aprendes a cortar, aprendes a vender. 100% recomendado.", rating: 5, image: "/images/testimonial_entrepreneur_real.webp", role: "Emprendedor", segments: ["negocio"] },
-
-    // Empleo / Rápido
-    { name: "Marco Becerra", text: "El mejor curso de barbería que pude tomar. Era guardia, ahora soy barbero profesional y gano el triple.", rating: 5, image: "/images/segmento-hijo.webp", role: "Barbero Profesional (Egresado)", segments: ["empleo", "extra"] },
-    { name: "Kevin Torres", text: "Terminé el curso y a la semana ya estaba trabajando gracias a su bolsa de trabajo. Excelente ambiente.", rating: 5, image: "/images/testimonial_graduate_real.webp", role: "Egresado AMB", segments: ["empleo"] },
-
-    // Estilista
-    { name: "Estefanía Resendiz", text: "Soy estilista y quería especializarme. La técnica que enseñan aquí es de otro nivel.", rating: 5, image: "/images/segmento-estilista.webp", role: "Estilista y Barbera", segments: ["estilista"] },
-    { name: "Laura G.", text: "Me encantó el curso de perfeccionamiento. Los maestros tienen mucha paciencia y te enseñan trucos que no ves en Youtube.", rating: 5, image: "/images/testimonial_stylist_real.webp", role: "Estilista Profesional", segments: ["estilista"] },
-
-    // Senior / Experiencia
-    { name: "Luis Ochoa", text: "Estuve en otras escuelas, pero ninguna te da tanta práctica real. Sin duda, el curso más completo.", rating: 5, image: "/images/testimonio-barbero.webp", role: "Barbero Senior", segments: ["negocio", "empleo", "hobby"] },
-
-    // Hijo / Padres
-    { name: "Martha López", text: "Inscribí a mi hijo de 14 años y está fascinado con el mundo de la barbería. Es una actividad muy sana y segura para él.", rating: 5, image: "/images/testimonial_mom_real.webp", role: "Madre de Familia", segments: ["hijo", "hobby"] },
-
-    // Hobby / Extra
-    { name: "Alejandro R.", text: "Tengo mi trabajo de oficina pero quería aprender algo nuevo. Voy los sábados y el ambiente es genial. Ya corto el cabello a mis amigos.", rating: 4, image: "/images/testimonial_hobbyist_real.webp", role: "Alumno Sabatino", segments: ["hobby", "extra"] },
-];
-
 export const galleryImages = [
     "/images/galeria-1.webp",
     "/images/galeria-2.webp",
