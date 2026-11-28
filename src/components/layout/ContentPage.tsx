@@ -37,7 +37,7 @@ export function ContentPage({ path, title, description, breadcrumb, h1, lead, fa
             <Navbar />
             <header className="pt-28 pb-12 sm:pt-36 sm:pb-16 bg-gradient-to-b from-neutral-900 to-black">
                 <div className="max-w-3xl mx-auto px-4">
-                    <nav aria-label="Migas de pan" className="text-xs text-neutral-500 mb-4">
+                    <nav aria-label="Migas de pan" className="text-xs text-neutral-400 mb-4">
                         <Link to="/" className="hover:text-white">Inicio</Link> <span aria-hidden="true">/</span> {breadcrumb}
                     </nav>
                     <h1 className="font-heading font-black text-3xl sm:text-5xl leading-tight mb-5 gradient-text">{h1}</h1>

@@ -123,7 +123,7 @@ export function PricingSection({ initialModality = 0 }: { initialModality?: 0 | 
                     })}
                 </div>
 
-                <p className="text-center text-neutral-500 text-xs mt-6">
+                <p className="text-center text-neutral-400 text-xs mt-6">
                     Al dar clic hablarás por WhatsApp con un asesor. Precios en pesos mexicanos.
                 </p>
             </div>

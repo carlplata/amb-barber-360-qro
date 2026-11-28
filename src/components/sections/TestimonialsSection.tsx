@@ -15,13 +15,13 @@ export function TestimonialsSection() {
                 </h2>
                 <div className="rounded-3xl border border-white/10 bg-neutral-900 px-6 py-10 sm:px-10">
                     <p className="text-6xl sm:text-7xl font-black font-heading text-white leading-none">{googleReviews.rating}</p>
-                    <div className="flex justify-center text-yellow-400 my-4" aria-label={`${googleReviews.rating} de 5 estrellas`}>
+                    <div role="img" className="flex justify-center text-yellow-400 my-4" aria-label={`${googleReviews.rating} de 5 estrellas`}>
                         {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="w-7 h-7 fill-current" />)}
                     </div>
                     <p className="text-neutral-300 text-lg mb-2">
                         Calificación en Google con <strong className="text-white">{googleReviews.count} reseñas</strong> de alumnos y egresados.
                     </p>
-                    <p className="text-neutral-500 text-sm mb-8">Más de 500 egresados en Querétaro.</p>
+                    <p className="text-neutral-400 text-sm mb-8">Más de 500 egresados en Querétaro.</p>
                     <a
                         href={googleReviews.url}
                         target="_blank"

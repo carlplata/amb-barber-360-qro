@@ -91,7 +91,7 @@ const ComoAbrirBarberia = () => (
                 <li><a href="https://www.nmas.com.mx/queretaro/pasos-para-solicitar-los-permisos-para-un-nuevo-comercio-en-queretaro/" target="_blank" rel="noopener noreferrer">Paso a paso para tramitar permisos al abrir un comercio en Querétaro, N+</a>.</li>
                 <li><a href="https://www.adn40.mx/tramites/2026-04-09/licencia-funcionamiento-en-queretaro-esta-es-la-multa-por-no-tramitarla/" target="_blank" rel="noopener noreferrer">Licencia de funcionamiento en Querétaro: multa por no tramitarla, ADN40 (abril 2026)</a>.</li>
             </ul>
-            <p className="text-xs text-neutral-500">Información de referencia, no sustituye la consulta con el municipio. Actualizada en noviembre de 2026.</p>
+            <p className="text-xs text-neutral-400">Información de referencia, no sustituye la consulta con el municipio. Actualizada en noviembre de 2026.</p>
         </Article>
     </ContentPage>
 );

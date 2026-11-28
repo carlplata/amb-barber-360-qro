@@ -14,9 +14,9 @@ export function UserSegmentsSection({ selectedId }: UserSegmentsSectionProps) {
 
     return (
         <div className="w-full mt-6 sm:mt-12 animate-fade-in-up delay-200">
-            <h3 className="text-white text-lg sm:text-2xl font-bold mb-4 sm:mb-6 text-center px-2">
+            <h2 className="text-white text-lg sm:text-2xl font-bold mb-4 sm:mb-6 text-center px-2">
                 ¿Cuál es tu objetivo principal?
-            </h3>
+            </h2>
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 auto-rows-[110px] sm:auto-rows-[140px]">
                 {userSegments.map((segment) => (
                     <button

@@ -34,12 +34,12 @@ export function ReadyToStartSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={trackLead}
-                    className="inline-flex items-center gap-3 bg-green-500 hover:bg-green-600 text-white font-bold px-8 py-4 rounded-xl text-base sm:text-lg transition-all hover:scale-105 font-heading uppercase shadow-lg shadow-green-500/20"
+                    className="inline-flex items-center gap-3 bg-green-700 hover:bg-green-800 text-white font-bold px-8 py-4 rounded-xl text-base sm:text-lg transition-all hover:scale-105 font-heading uppercase shadow-lg shadow-green-500/20"
                 >
                     <WhatsAppIcon className="w-6 h-6" />
                     Solicitar Clase Muestra
                 </a>
-                <p className="mt-3 text-neutral-500 text-xs">Sin compromiso — te invitamos a conocer la escuela</p>
+                <p className="mt-3 text-neutral-400 text-xs">Sin compromiso — te invitamos a conocer la escuela</p>
             </div>
         </section>
     );

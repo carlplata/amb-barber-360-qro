@@ -23,7 +23,9 @@ export function GallerySection() {
                                 <div className="rounded-lg overflow-hidden shadow-lg h-52 sm:h-64 md:h-80 relative group">
                                     <img
                                         src={image}
-                                        alt={`Estudiantes en la mejor escuela de barbería en Querétaro - AMB ${index + 1}`}
+                                        alt={`Alumnos practicando cortes en la escuela de barbería AMB en Querétaro, foto ${index + 1}`}
+                                        width={800}
+                                        height={600}
                                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                                         loading="lazy"
                                     />

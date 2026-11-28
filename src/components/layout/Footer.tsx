@@ -172,7 +172,7 @@ export function Footer() {
                     <p className="text-neutral-600 text-xs">
                         © {currentYear} Asociación Mexicana de Barbería. Todos los derechos reservados.
                     </p>
-                    <a href="/aviso-de-privacidad" className="text-neutral-500 text-xs hover:text-white transition-colors">Aviso de privacidad</a>
+                    <a href="/aviso-de-privacidad" className="text-neutral-400 text-xs hover:text-white transition-colors">Aviso de privacidad</a>
                 </div>
             </div>
         </footer>
@@ -198,7 +198,7 @@ function PaymentContent() {
                     </div>
                 </div>
             </div>
-            <p className="text-neutral-500 text-xs mb-4 leading-relaxed">
+            <p className="text-neutral-400 text-xs mb-4 leading-relaxed">
                 Aceptamos todas las tarjetas de crédito, débito y pagos en efectivo.
             </p>
             <a
@@ -206,7 +206,7 @@ function PaymentContent() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => pixelTrackers.trackCTA("footer_payment", "Pagar Inscripción")}
-                className="flex items-center justify-center w-full bg-[#009EE3] hover:bg-[#008CC9] text-white text-xs font-bold py-3 px-4 rounded-xl transition-all hover:scale-[1.02] shadow-lg shadow-blue-500/20 group"
+                className="flex items-center justify-center w-full bg-[#0071a6] hover:bg-[#005f8c] text-white text-xs font-bold py-3 px-4 rounded-xl transition-all hover:scale-[1.02] shadow-lg shadow-blue-500/20 group"
             >
                 Pagar Inscripción Ahora
                 <ExternalLink size={14} className="ml-2 opacity-70 group-hover:opacity-100" />

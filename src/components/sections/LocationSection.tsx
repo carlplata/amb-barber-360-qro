@@ -8,7 +8,6 @@ export function LocationSection() {
     return (
         <section id="location" className="py-8 sm:py-20 bg-neutral-900 text-white relative overflow-hidden">
             {/* Background Map Effect (Optional) */}
-            <div className="absolute inset-0 bg-[url('/images/map-bg-pattern.png')] opacity-5 pointer-events-none" />
 
             <div className="max-w-6xl mx-auto px-4 relative z-10">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
@@ -49,7 +48,7 @@ export function LocationSection() {
                                 Ver en Mapa
                             </a>
                         </div>
-                        <p className="mt-3 text-xs text-gray-500">
+                        <p className="mt-3 text-xs text-gray-400">
                             ¿Lejos de Querétaro? Te damos el tour virtual.
                         </p>
                     </div>

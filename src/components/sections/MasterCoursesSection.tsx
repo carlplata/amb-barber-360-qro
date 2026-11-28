@@ -7,7 +7,6 @@ export function MasterCoursesSection() {
     const wa = useWa();
     return (
         <section id="master-courses" className="py-12 sm:py-20 bg-neutral-900 text-white relative">
-            <div className="absolute inset-0 bg-[url('/subtle-pattern.png')] opacity-5 pointer-events-none"></div>
             <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4 font-heading uppercase tracking-wider gradient-text">
                     💼 Cursos Master (Avanzados)
@@ -32,7 +31,7 @@ export function MasterCoursesSection() {
                                     <div className="text-2xl sm:text-4xl mb-2 sm:mb-4">{course.icon}</div>
                                     <h3 className="text-lg sm:text-xl font-bold mb-2 sm:mb-4 font-heading">{course.title}</h3>
                                     <a href={buildWhatsAppUrl("master", wa, `Me interesa: ${course.title}.`)} target="_blank" rel="noopener noreferrer" onClick={() => pixelTrackers.trackWhatsApp("master_courses", course.title)} className="mt-auto bg-yellow-400 text-black px-4 py-2 sm:px-6 sm:py-3 rounded-lg font-bold text-sm sm:text-base hover:bg-yellow-300 transition-transform hover:scale-105 block font-heading uppercase shadow-lg shadow-yellow-400/20">
-                                        Más información
+                                        Más información<span className="sr-only"> sobre {course.title}</span>
                                     </a>
                                 </div>
                             </CarouselItem>

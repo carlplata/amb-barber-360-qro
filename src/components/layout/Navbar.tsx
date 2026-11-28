@@ -19,6 +19,8 @@ export function Navbar() {
                             <img
                                 src="/images/brand/logo-amb.png"
                                 alt="AMB Logo"
+                                width={560}
+                                height={161}
                                 className="w-full h-full object-contain animate-glow"
                             />
                         </div>

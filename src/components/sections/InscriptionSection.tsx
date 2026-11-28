@@ -21,7 +21,7 @@ export function InscriptionSection() {
                             <h3 className="text-base sm:text-xl font-bold font-heading text-primary">Mandil de Cuero</h3>
                             <div className="flex flex-col sm:block">
                                 <span className="text-white font-bold text-xs sm:text-base tracking-wide bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full sm:bg-transparent sm:text-white sm:p-0 inline-block w-fit">Ahorras $700</span>
-                                <span className="text-neutral-500 text-[10px] sm:text-sm sm:mt-1 hidden sm:block">(Ya incluido)</span>
+                                <span className="text-neutral-400 text-[10px] sm:text-sm sm:mt-1 hidden sm:block">(Ya incluido)</span>
                             </div>
                         </div>
                     </div>
@@ -33,7 +33,7 @@ export function InscriptionSection() {
                             <h3 className="text-base sm:text-xl font-bold font-heading text-primary">Manual Físico</h3>
                             <div className="flex flex-col sm:block">
                                 <span className="text-white font-bold text-xs sm:text-base tracking-wide bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full sm:bg-transparent sm:text-white sm:p-0 inline-block w-fit">Ahorras $250</span>
-                                <span className="text-neutral-500 text-[10px] sm:text-sm sm:mt-1 hidden sm:block">(Ya incluido)</span>
+                                <span className="text-neutral-400 text-[10px] sm:text-sm sm:mt-1 hidden sm:block">(Ya incluido)</span>
                             </div>
                         </div>
                     </div>
@@ -45,7 +45,7 @@ export function InscriptionSection() {
                             <h3 className="text-base sm:text-xl font-bold font-heading text-primary">Precios Distribuidor</h3>
                             <div className="flex flex-col sm:block">
                                 <span className="text-white font-bold text-xs sm:text-base tracking-wide bg-yellow-500/20 text-yellow-400 px-2 py-0.5 rounded-full sm:bg-transparent sm:text-white sm:p-0 inline-block w-fit">De por vida</span>
-                                <span className="text-neutral-500 text-[10px] sm:text-sm sm:mt-1 hidden sm:block">Gana más margen</span>
+                                <span className="text-neutral-400 text-[10px] sm:text-sm sm:mt-1 hidden sm:block">Gana más margen</span>
                             </div>
                         </div>
                     </div>

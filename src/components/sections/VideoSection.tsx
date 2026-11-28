@@ -42,6 +42,8 @@ export function VideoSection() {
                             <img
                                 src="/images/galeria-1.webp"
                                 alt="Alumnos practicando en la escuela de barbería AMB en Querétaro"
+                                width={1280}
+                                height={720}
                                 className="w-full h-full object-cover"
                                 loading="lazy"
                             />

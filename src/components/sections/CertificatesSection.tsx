@@ -29,6 +29,8 @@ export function CertificatesSection() {
                                 <img
                                     src={cert.image}
                                     alt={cert.name}
+                                    width={400}
+                                    height={300}
                                     className="max-w-full max-h-full object-contain filter grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 transform group-hover:scale-110"
                                     loading="lazy"
                                 />

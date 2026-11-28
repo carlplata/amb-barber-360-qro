@@ -18,12 +18,13 @@ const PrivacyNotice = () => (
         <Helmet>
             <title>Aviso de Privacidad | AMB Asociación Mexicana de Barbería</title>
             <meta name="robots" content="noindex, follow" />
+            <meta name="description" content="Aviso de privacidad de AMB, S.A. de C.V. (Asociación Mexicana de Barbería): qué datos recabamos, para qué los usamos y cómo ejercer tus derechos ARCO." />
             <link rel="canonical" href="https://ambbarberia.mx/aviso-de-privacidad" />
         </Helmet>
         <Navbar />
         <main className="max-w-3xl mx-auto px-4 pt-28 pb-16 text-neutral-300 leading-relaxed [&_h2]:text-white [&_h2]:font-heading [&_h2]:font-bold [&_h2]:text-xl [&_h2]:mt-10 [&_h2]:mb-3 [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_li]:mb-1">
             <h1 className="text-3xl sm:text-4xl font-heading font-black text-white mb-2">Aviso de Privacidad</h1>
-            <p className="text-sm text-neutral-500">Última actualización: {LAST_UPDATE}</p>
+            <p className="text-sm text-neutral-400">Última actualización: {LAST_UPDATE}</p>
 
             <h2>1. Responsable</h2>
             <p>

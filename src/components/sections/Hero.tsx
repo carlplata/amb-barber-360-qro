@@ -64,7 +64,10 @@ export function Hero() {
                 {/* Logo Section */}
                 <img
                     src="/images/brand/logo-amb.png"
-                    alt="AMB Logo"
+                    alt="AMB Asociación Mexicana de Barbería"
+                    width={560}
+                    height={161}
+                    fetchPriority="high"
                     className="w-24 sm:w-40 md:w-48 lg:w-56 mx-auto mb-6 sm:mb-8 object-contain animate-bounce-in opacity-90 drop-shadow-2xl"
                 />
 

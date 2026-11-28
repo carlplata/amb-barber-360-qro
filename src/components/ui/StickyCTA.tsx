@@ -11,7 +11,7 @@ export function StickyCTA() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => pixelTrackers.trackWhatsApp("sticky_cta", "Clase Muestra Gratis")}
-        className="flex items-center justify-center gap-2 w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-6 rounded-full shadow-lg transition-all transform hover:scale-105"
+        className="flex items-center justify-center gap-2 w-full bg-green-700 hover:bg-green-800 text-white font-bold py-4 px-6 rounded-full shadow-lg transition-all transform hover:scale-105"
             >
                 <WhatsAppIcon className="w-6 h-6" />
                 <span>Agenda tu Clase Muestra Gratis</span>

@@ -90,7 +90,7 @@ export function UpcomingGroupsSection() {
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             onClick={() => pixelTrackers.trackWhatsApp("upcoming_groups", g.modality)}
-                                            className="mt-auto inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-xl transition-colors"
+                                            className="mt-auto inline-flex items-center justify-center gap-2 bg-green-700 hover:bg-green-800 text-white font-bold py-3 rounded-xl transition-colors"
                                         >
                                             <WhatsAppIcon className="w-5 h-5" /> Apartar mi lugar
                                         </a>
@@ -107,7 +107,7 @@ export function UpcomingGroupsSection() {
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={() => pixelTrackers.trackWhatsApp("upcoming_groups", "Preguntar fechas")}
-                            className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold px-6 py-3 rounded-xl transition-colors"
+                            className="inline-flex items-center gap-2 bg-green-700 hover:bg-green-800 text-white font-bold px-6 py-3 rounded-xl transition-colors"
                         >
                             <WhatsAppIcon className="w-5 h-5" /> Pregunta por el próximo grupo
                         </a>
