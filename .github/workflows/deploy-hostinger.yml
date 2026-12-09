@@ -29,6 +29,8 @@ jobs:
         run: |
           cd dist
           touch .nojekyll
+          # Evita que Vercel intente desplegar esta rama (no tiene código fuente)
+          echo '{ "git": { "deploymentEnabled": false } }' > vercel.json
           git init -q -b hostinger
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
