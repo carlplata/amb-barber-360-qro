@@ -23,8 +23,11 @@ export function Footer() {
                         <div className="flex items-center justify-center lg:justify-start space-x-3">
                             <div className="w-32 sm:w-48 h-auto p-2">
                                 <img
-                                    src="/images/logo-white.png"
+                                    src="/images/logo-white.webp"
                                     alt="AMB Asociación Mexicana de Barbería"
+                                    width={150}
+                                    height={150}
+                                    loading="lazy"
                                     className="w-full h-full object-contain"
                                 />
                             </div>
@@ -81,7 +84,7 @@ export function Footer() {
                                         <li className="flex items-center space-x-3 group">
                                             <Clock className="text-amber-500 flex-shrink-0" size={16} />
                                             <span className="text-neutral-400 text-sm">
-                                                Lun - Vie: 10am - 7pm<br />Sáb - Dom: 8am - 4pm
+                                                Lun - Jue: 10am - 7pm<br />Vie: cerrado<br />Sáb - Dom: 8am - 4pm
                                             </span>
                                         </li>
                                     </ul>
@@ -132,7 +135,7 @@ export function Footer() {
                                 <li className="flex items-center space-x-3 group">
                                     <Clock className="text-amber-500 flex-shrink-0 group-hover:text-amber-400 transition-colors" size={18} />
                                     <span className="text-neutral-400 text-sm">
-                                        Lun - Vie: 10am - 7pm<br />Sáb - Dom: 8am - 4pm
+                                        Lun - Jue: 10am - 7pm<br />Vie: cerrado<br />Sáb - Dom: 8am - 4pm
                                     </span>
                                 </li>
                             </ul>
@@ -185,8 +188,11 @@ function PaymentContent() {
             <div className="flex items-center space-x-3 mb-4">
                 <div className="w-16 h-16 flex items-center justify-center flex-shrink-0">
                     <img
-                        src="/images/mercadopago-custom.png"
-                        alt="Mercado Pago"
+                        src="/images/mercadopago-custom.webp"
+                        alt="Logo de Mercado Pago"
+                        width={150}
+                        height={150}
+                        loading="lazy"
                         className="w-full h-full object-contain opacity-90 hover:opacity-100 transition-opacity"
                     />
                 </div>

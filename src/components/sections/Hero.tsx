@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { Helmet } from "react-helmet-async";
 import { Star } from "lucide-react";
 import { userSegments, googleReviews } from "@/data/landing-page";
 import { pixelTrackers } from "@/lib/pixel";
@@ -23,6 +24,36 @@ export function Hero() {
         }
     }, [selectedId]);
 
+    // Video de fondo diferido: se muestra el poster de inmediato y el MP4 (1.4 MB)
+    // se descarga hasta que la página terminó de cargar y el video está en pantalla.
+    const videoRef = useRef<HTMLVideoElement>(null);
+    useEffect(() => {
+        const video = videoRef.current;
+        if (!video || typeof IntersectionObserver === "undefined") return;
+        if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+
+        const start = () => {
+            video.querySelectorAll<HTMLSourceElement>("source[data-src]").forEach((s) => {
+                s.src = s.dataset.src ?? "";
+                s.removeAttribute("data-src");
+            });
+            video.load();
+            video.play().catch(() => {});
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            if (!entries.some((e) => e.isIntersecting)) return;
+            observer.disconnect();
+            if (document.readyState === "complete") start();
+            else window.addEventListener("load", start, { once: true });
+        });
+        observer.observe(video);
+        return () => {
+            observer.disconnect();
+            window.removeEventListener("load", start);
+        };
+    }, []);
+
     const activeSegment = selectedId ? userSegments.find(s => s.id === selectedId) : null;
 
     const headline = activeSegment
@@ -42,19 +73,23 @@ export function Hero() {
 
     return (
         <section id="hero" className="relative min-h-fit sm:min-h-screen flex items-center justify-center text-white pt-24 pb-12 overflow-hidden">
+            <Helmet>
+                <link rel="preload" as="image" href="/videos/hero-poster.webp" fetchPriority="high" />
+            </Helmet>
             {/* Background Video */}
             <div className="absolute inset-0 z-0">
                 <video
+                    ref={videoRef}
                     autoPlay
                     loop
                     muted
                     playsInline
-                    preload="auto"
+                    preload="none"
                     poster="/videos/hero-poster.webp"
                     onPlay={() => pixelTrackers.trackVideoPlay("Hero Background")}
                     className="w-full h-full object-cover opacity-80 grayscale-[10%]"
                 >
-                    <source src="/videos/hero-background.mp4" type="video/mp4" />
+                    <source data-src="/videos/hero-background.mp4" type="video/mp4" />
                     Tu navegador no soporta el video.
                 </video>
                 <div className="absolute inset-0 bg-neutral-950/60" />
@@ -63,11 +98,11 @@ export function Hero() {
             <div className="max-w-6xl mx-auto text-center px-4 z-10 relative animate-fade-in-up flex flex-col items-center">
                 {/* Logo Section */}
                 <img
-                    src="/images/brand/logo-amb.png"
+                    src="/images/brand/logo-amb.webp"
                     alt="AMB Asociación Mexicana de Barbería"
                     width={560}
                     height={161}
-                    fetchPriority="high"
+                    decoding="async"
                     className="w-24 sm:w-40 md:w-48 lg:w-56 mx-auto mb-6 sm:mb-8 object-contain animate-bounce-in opacity-90 drop-shadow-2xl"
                 />
 

@@ -12,7 +12,7 @@ const INSCRIPTION = 2000;
 const CLASSES = 25;
 
 const headline = "¿Cuánto cuesta un curso de barbería en Querétaro?";
-const lead = `En AMB el curso de barbería cuesta desde ${mxn.format(perClass)} por clase: son ${CLASSES} clases más una inscripción de ${mxn.format(INSCRIPTION)}${cash ? `, o ${mxn.format(cash.price)} de contado con inscripción y titulación incluidas` : ""}. El precio de cualquier curso depende de su duración, de cuánta práctica real incluye y de si tiene validez oficial.`;
+const lead = `En AMB el curso de barbería cuesta desde ${mxn.format(perClass)} por clase: son ${CLASSES} clases más una inscripción de ${mxn.format(INSCRIPTION)}${cash ? `, o ${mxn.format(cash.price)} de contado con inscripción y titulación incluidas` : ""}.`;
 
 const pageFaqs = [
     { question: headline, answer: lead },
@@ -32,13 +32,27 @@ const CuantoCuestaCurso = () => (
         lead={lead}
         cta={{ label: "Pide la tabla de precios vigente", intent: "asesor", extra: "Quiero los precios del curso." }}
         schema={graph(
-            articleSchema({ path, headline, description: lead, datePublished: "2026-11-18", dateModified: "2026-11-18" }),
+            articleSchema({ path, headline, description: lead, datePublished: "2026-11-18", dateModified: "2026-12-19" }),
             course,
             breadcrumbs([{ name: headline, path }]),
             faqPage(pageFaqs)
         )}
     >
         <Article>
+            <h2>Las dos modalidades, comparadas</h2>
+            <table>
+                <thead>
+                    <tr><th></th><th>Intensivo</th><th>Fin de semana</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Duración</td><td>3 meses</td><td>6 meses</td></tr>
+                    <tr><td>Clases por semana</td><td>2 (lunes y miércoles, o martes y jueves)</td><td>1 (sábado o domingo)</td></tr>
+                    <tr><td>Total de clases</td><td>{CLASSES}</td><td>{CLASSES}</td></tr>
+                    <tr><td>Validez oficial</td><td>RVOE y STPS</td><td>RVOE y STPS</td></tr>
+                    <tr><td>Ideal para</td><td>Quien quiere empezar a trabajar pronto</td><td>Quien trabaja o estudia entre semana</td></tr>
+                </tbody>
+            </table>
+
             <h2>Precios del curso en AMB</h2>
             <p>Los dos formatos tienen las mismas {CLASSES} clases; cambia el ritmo y la forma de pago.</p>
             <table>
@@ -62,6 +76,7 @@ const CuantoCuestaCurso = () => (
             </p>
 
             <h2>Qué revisar antes de pagar cualquier curso</h2>
+            <p>El precio de cualquier curso depende de su duración, de cuánta práctica real incluye y de si tiene validez oficial.</p>
             <ol>
                 <li><strong>Validez oficial.</strong> Pregunta si el curso tiene RVOE o registro ante la STPS; es lo que respalda tu certificado frente a un empleador. El curso de AMB tiene ambos.</li>
                 <li><strong>Práctica con modelos reales.</strong> Cortar solo cabezas de maniquí no te prepara para un cliente. Pregunta desde qué semana practicas con personas.</li>

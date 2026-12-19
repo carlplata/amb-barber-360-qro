@@ -15,6 +15,10 @@ const pageFaqs = [
         question: "¿Quién puede tomar un Curso Master?",
         answer: "Barberos que terminaron el curso Barbería 360° o que ya trabajan en barbería. En ocasiones especiales se pueden tomar como extra durante el curso.",
     },
+    {
+        question: "¿Cuánto cuestan y cuándo son los Cursos Master?",
+        answer: "Las fechas y los precios cambian según el grupo; pídelos por WhatsApp al 442 364 3964.",
+    },
 ];
 
 const schema = graph(

@@ -6,7 +6,7 @@ import { articleSchema } from "@/lib/article";
 const path = "/guias/como-abrir-una-barberia-en-queretaro";
 const headline = "¿Qué necesitas para abrir una barbería en Querétaro?";
 const lead =
-    "Para abrir una barbería en el municipio de Querétaro necesitas el dictamen de uso de suelo, la licencia municipal de funcionamiento y el visto bueno de Protección Civil, además de tu alta en el SAT. Con la documentación completa, el trámite de apertura puede resolverse en unas 24 horas.";
+    "Necesitas cuatro trámites: dictamen de uso de suelo, licencia municipal de funcionamiento, visto bueno de Protección Civil y alta en el SAT. Con la documentación completa, la apertura en el municipio de Querétaro puede resolverse en unas 24 horas.";
 
 const pageFaqs = [
     { question: headline, answer: lead },
@@ -34,7 +34,7 @@ const ComoAbrirBarberia = () => (
         lead={lead}
         cta={{ label: "Conoce el Módulo Emprendedor", intent: "asesor", extra: "Quiero abrir mi propia barbería." }}
         schema={graph(
-            articleSchema({ path, headline, description: lead, datePublished: "2026-11-18", dateModified: "2026-11-18" }),
+            articleSchema({ path, headline, description: lead, datePublished: "2026-11-18", dateModified: "2026-12-19" }),
             breadcrumbs([{ name: headline, path }]),
             faqPage(pageFaqs)
         )}

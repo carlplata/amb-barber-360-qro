@@ -22,7 +22,9 @@ export function MasterCoursesSection() {
                                     <div className="w-full h-32 sm:h-40 mb-3 sm:mb-6 rounded-lg overflow-hidden bg-gray-700 flex-shrink-0 relative group">
                                         <img
                                             src={course.image}
-                                            alt={course.title}
+                                            alt={`Curso master de ${course.title} en la escuela de barbería AMB en Querétaro`}
+                                            width={800}
+                                            height={800}
                                             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                                             loading="lazy"
                                         />

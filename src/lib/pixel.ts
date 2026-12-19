@@ -41,6 +41,11 @@ export function trackEvent(eventName: string, params?: TrackingParams, isCustom 
 }
 
 function sendEvent(eventName: string, params: TrackingParams | undefined, isCustom: boolean) {
+    // Mismo evento, con el mismo nombre, también a GA4.
+    if (typeof gtag !== "undefined") {
+        gtag("event", eventName, { ...params, event_source: isCustom ? "custom" : "standard" });
+    }
+
     if (typeof fbq !== "undefined") {
         if (isCustom) {
             fbq("trackCustom", eventName, params);

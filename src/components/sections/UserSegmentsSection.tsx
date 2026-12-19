@@ -33,7 +33,7 @@ export function UserSegmentsSection({ selectedId }: UserSegmentsSectionProps) {
                         {/* Background Image Effect */}
                         {segment.image && selectedId === segment.id && (
                             <div className="absolute inset-0 opacity-20 transition-opacity duration-500">
-                                <img src={segment.image} alt="" className="w-full h-full object-cover" />
+                                <img src={segment.image} alt="" aria-hidden="true" width={800} height={800} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                                 <div className="absolute inset-0 bg-black/50" />
                             </div>
                         )}

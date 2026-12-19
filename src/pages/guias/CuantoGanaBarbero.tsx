@@ -6,7 +6,7 @@ import { articleSchema } from "@/lib/article";
 const path = "/guias/cuanto-gana-un-barbero-en-queretaro";
 const headline = "¿Cuánto gana un barbero en Querétaro?";
 const lead =
-    "Un barbero en Querétaro gana según cuántos cortes hace y cómo le pagan: por comisión de cada servicio, rentando una silla o con su propia barbería. Las barberías de la ciudad publican cortes de entre $150 y $320, así que 8 cortes al día generan entre $1,200 y $2,560 diarios en servicios, antes de repartir con la barbería.";
+    "Depende de cuántos cortes haga: en Querétaro un corte cuesta entre $150 y $320, así que 8 cortes al día generan entre $1,200 y $2,560 diarios en servicios, antes de repartir con la barbería.";
 
 const pageFaqs = [
     { question: headline, answer: lead },
@@ -33,18 +33,24 @@ const CuantoGanaBarbero = () => (
         lead={lead}
         cta={{ label: "Quiero ser barbero", intent: "claseMuestra", extra: "Quiero saber cómo empezar a trabajar como barbero." }}
         schema={graph(
-            articleSchema({ path, headline, description: lead, datePublished: "2026-11-18", dateModified: "2026-11-18" }),
+            articleSchema({ path, headline, description: lead, datePublished: "2026-11-18", dateModified: "2026-12-19" }),
             breadcrumbs([{ name: headline, path }]),
             faqPage(pageFaqs)
         )}
     >
         <Article>
             <h2>Las tres formas en que gana un barbero</h2>
-            <ul>
-                <li><strong>Comisión:</strong> trabajas en una barbería y te quedas con un porcentaje de cada servicio. Es la forma más común de empezar.</li>
-                <li><strong>Renta de silla:</strong> pagas una renta fija a la barbería y te quedas con todo lo que cobras. Conviene cuando ya tienes clientela.</li>
-                <li><strong>Barbería propia:</strong> te quedas con la utilidad del negocio, pero también con sus gastos (renta, permisos, producto, personal).</li>
-            </ul>
+            <p>Cuánto te llevas a la bolsa depende también de cómo te pagan.</p>
+            <table>
+                <thead>
+                    <tr><th>Forma</th><th>Cómo funciona</th><th>Conviene cuando</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Comisión</strong></td><td>Trabajas en una barbería y te quedas con un porcentaje de cada servicio.</td><td>Vas empezando: es la forma más común.</td></tr>
+                    <tr><td><strong>Renta de silla</strong></td><td>Pagas una renta fija a la barbería y te quedas con todo lo que cobras.</td><td>Ya tienes clientela fija.</td></tr>
+                    <tr><td><strong>Barbería propia</strong></td><td>Te quedas con la utilidad, pero también con los gastos (renta, permisos, producto, personal).</td><td>Quieres crecer y tener tu propio equipo.</td></tr>
+                </tbody>
+            </table>
 
             <h2>Ejemplos con números</h2>
             <p>

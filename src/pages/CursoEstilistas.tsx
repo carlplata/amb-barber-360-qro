@@ -10,7 +10,7 @@ import { graph, course, faqPage, breadcrumbs } from "@/lib/schema";
 
 const path = "/curso-barberia-para-estilistas";
 const pageFaqs = [
-    ...faqs.filter((f) => /estilista|cuesta|dura|validez/i.test(f.question)),
+    ...faqs.filter((f) => /estilista|cuesta|dura|validez|experiencia|edad/i.test(f.question)),
     {
         question: "¿Qué aprende una estilista en el curso de barbería?",
         answer: "Uso profesional de máquinas, desvanecidos a tijera y a máquina, fades (low, medium y high), cortes modernos y perfilado de barba, con práctica en modelos reales.",
