@@ -1,9 +1,9 @@
-// Curso Amos: clases vistas (guardadas solo en este navegador) y estado del video.
+// Micrositios de alumnos AMB: clases vistas (guardadas solo en este navegador) y estado del video.
 (function () {
     var body = document.body;
     var mod = body.getAttribute("data-module");
     var lesson = Number(body.getAttribute("data-lesson"));
-    var key = "amb-cursoamos-vistas-" + mod;
+    var key = "amb-" + (body.getAttribute("data-site") || "curso") + "-vistas-" + mod;
 
     function read() {
         try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) { return []; }
@@ -26,6 +26,11 @@
             var done = seen.filter(function (n) { return n >= 1 && n <= links.length; }).length;
             progress.textContent = done + " de " + links.length + " vistas";
             progress.hidden = false;
+            var meter = document.querySelector("[data-meter]");
+            if (meter) {
+                meter.querySelector("span").style.transform = "scaleX(" + (done / links.length) + ")";
+                meter.hidden = false;
+            }
         }
         if (toggle) {
             var mine = seen.indexOf(lesson) !== -1;

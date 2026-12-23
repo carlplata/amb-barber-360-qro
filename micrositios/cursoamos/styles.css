@@ -120,6 +120,7 @@ a.wordmark:hover { color: var(--color-ink-2); }
 .sheet { background: var(--color-sheet); border-radius: 3px; box-shadow: var(--shadow-card); padding: var(--space-md) var(--space-md) var(--space-xs); }
 .sheet__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-sm); padding-bottom: var(--space-sm); }
 .sheet__head h2 { font-size: var(--text-lg); }
+.meter { display: none !important; }
 .sheet__progress { color: var(--color-muted); font-family: var(--font-outlier); font-size: var(--text-xs); white-space: nowrap; }
 .lessons { list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-ink); max-height: min(60vh, 34rem); overflow-y: auto; }
 .lessons li { border-bottom: var(--rule-hair) solid var(--color-rule); }

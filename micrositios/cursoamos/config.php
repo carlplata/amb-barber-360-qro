@@ -9,7 +9,10 @@
  */
 if (!defined('AMB_CA')) { http_response_code(404); exit; }
 
-const LOGIN_USER    = 'alumno'; // se compara sin importar mayúsculas
+const SITE_NAME     = 'Curso Amos';
+const SITE_SLUG     = 'cursoamos';
+const FONTS_URL     = 'https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600&family=Red+Hat+Text:wght@400;500&family=Red+Hat+Mono:wght@400;500&display=swap';
+const LOGIN_USER    = 'alumno'; // en minúsculas; se compara sin importar mayúsculas
 const PASSWORD_HASH = '$2y$10$ip4oJVHUL99VQoT6xT7yp.qdEyR/teT2NZG4SYtyh7KjQ7fbzAt82';
 const SESSION_SECRET = '4d936bd377e47affb8fcf06a22a4c31c6cd98ae231efe4fde08a3b9b13d944d9';
 const SESSION_DAYS  = 30;

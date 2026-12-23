@@ -50,7 +50,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         back();
     }
     if ($action === 'login') {
-        $user = strtolower(trim((string)($_POST['usuario'] ?? '')));
+        $user = strtolower(preg_replace('/\s+/', ' ', trim((string)($_POST['usuario'] ?? ''))));
         $pass = (string)($_POST['contrasena'] ?? '');
         if (hash_equals(LOGIN_USER, $user) && password_verify($pass, PASSWORD_HASH)) {
             set_session(time() + SESSION_DAYS * 86400);
@@ -73,7 +73,7 @@ $n = max(1, min($count ?: 1, (int)($_GET['v'] ?? 1)));
 $fileId = $count ? $current['videos'][$n - 1] : '';
 $link = static fn(array $mod, int $i): string => '?m=' . rawurlencode($mod['slug']) . '&v=' . $i;
 $pad = static fn(int $i): string => str_pad((string)$i, 2, '0', STR_PAD_LEFT);
-$wa = 'https://wa.me/5214423643964?text=' . rawurlencode('Hola, soy alumno del Curso Amos y necesito ayuda para entrar a los videos.');
+$wa = 'https://wa.me/5214423643964?text=' . rawurlencode('Hola, soy alumno de ' . SITE_NAME . ' y necesito ayuda para entrar a los videos.');
 
 ?><!doctype html>
 <html lang="es">
@@ -81,18 +81,18 @@ $wa = 'https://wa.me/5214423643964?text=' . rawurlencode('Hola, soy alumno del C
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title><?= $authed ? h($current['title'] . ', clase ' . $n) . ' | Curso Amos' : 'Entra a tus clases | Curso Amos' ?></title>
-<meta name="description" content="Videos del Curso Amos para alumnos de AMB Asociación Mexicana de Barbería.">
+<title><?= $authed ? h(($count ? 'Clase ' . $n . ', ' . $current['title'] : $current['title']) . ' | ' . SITE_NAME) : 'Entra a tus clases | ' . h(SITE_NAME) ?></title>
+<meta name="description" content="Videos de <?= h(SITE_NAME) ?> para alumnos de AMB Asociación Mexicana de Barbería.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600&family=Red+Hat+Text:wght@400;500&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1">
+<link href="<?= h(FONTS_URL) ?>" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <?php if (!$authed): ?>
 <body class="page-login">
 <main class="login">
-    <p class="wordmark wordmark--center"><span class="wordmark__amb">AMB</span> Curso Amos</p>
+    <p class="wordmark wordmark--center"><span class="wordmark__amb">AMB</span> <?= h(SITE_NAME) ?></p>
     <section class="entry login__card" aria-labelledby="login-title">
         <div class="entry__head">
             <h1 id="login-title">Entra a tus clases</h1>
@@ -116,10 +116,10 @@ $wa = 'https://wa.me/5214423643964?text=' . rawurlencode('Hola, soy alumno del C
 </main>
 </body>
 <?php else: ?>
-<body class="page-library" data-module="<?= h($current['slug']) ?>" data-lesson="<?= $n ?>">
+<body class="page-library" data-site="<?= h(SITE_SLUG) ?>" data-module="<?= h($current['slug']) ?>" data-lesson="<?= $n ?>">
 <header class="bar">
     <div class="container bar__inner">
-        <a class="wordmark" href="<?= h(COOKIE_PATH) ?>" aria-label="Curso Amos, inicio"><span class="wordmark__amb">AMB</span> Curso Amos</a>
+        <a class="wordmark" href="<?= h(COOKIE_PATH) ?>" aria-label="<?= h(SITE_NAME) ?>, inicio"><span class="wordmark__amb">AMB</span> <?= h(SITE_NAME) ?></a>
         <form method="post" action="<?= h(COOKIE_PATH) ?>">
             <input type="hidden" name="action" value="logout">
             <button type="submit" class="btn btn--quiet">Salir</button>
@@ -127,7 +127,7 @@ $wa = 'https://wa.me/5214423643964?text=' . rawurlencode('Hola, soy alumno del C
     </div>
 </header>
 
-<main class="container library">
+<main class="container library<?= ($count || count($modules) > 1) ? '' : ' library--solo' ?>">
     <section class="player" aria-labelledby="lesson-title">
         <?php if ($count): ?>
         <div class="player__title">
@@ -159,11 +159,16 @@ $wa = 'https://wa.me/5214423643964?text=' . rawurlencode('Hola, soy alumno del C
         </div>
         <div class="empty">
             <p class="empty__head">Los videos de este módulo vienen en camino.</p>
+            <?php if ($current['slug'] !== $modules[0]['slug']): ?>
             <p>Mientras, sigue con <a href="<?= h($link($modules[0], 1)) ?>"><?= h($modules[0]['title']) ?></a>.</p>
+            <?php else: ?>
+            <p>En cuanto estén listos aparecen aquí; usa el mismo usuario y contraseña.</p>
+            <?php endif; ?>
         </div>
         <?php endif; ?>
     </section>
 
+    <?php if ($count || count($modules) > 1): ?>
     <aside class="index" aria-label="Clases del curso">
         <?php if (count($modules) > 1): ?>
         <nav class="tabs" aria-label="Módulos">
@@ -178,6 +183,7 @@ $wa = 'https://wa.me/5214423643964?text=' . rawurlencode('Hola, soy alumno del C
                 <h2><?= h($current['title']) ?></h2>
                 <p class="sheet__progress num" data-progress hidden></p>
             </div>
+            <div class="meter" data-meter hidden><span></span></div>
             <ol class="lessons">
                 <?php for ($i = 1; $i <= $count; $i++): ?>
                 <li>
@@ -192,8 +198,9 @@ $wa = 'https://wa.me/5214423643964?text=' . rawurlencode('Hola, soy alumno del C
         </div>
         <?php endif; ?>
     </aside>
+    <?php endif; ?>
 </main>
-<script src="app.js?v=1" defer></script>
+<script src="app.js?v=2" defer></script>
 </body>
 <?php endif; ?>
 </html>
