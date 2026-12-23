@@ -165,11 +165,13 @@ $wa = 'https://wa.me/5214423643964?text=' . rawurlencode('Hola, soy alumno del C
     </section>
 
     <aside class="index" aria-label="Clases del curso">
+        <?php if (count($modules) > 1): ?>
         <nav class="tabs" aria-label="Módulos">
             <?php foreach ($modules as $mod): ?>
             <a class="tab" href="<?= h($link($mod, 1)) ?>"<?= $mod['slug'] === $current['slug'] ? ' aria-current="page"' : '' ?>><?= h($mod['title']) ?></a>
             <?php endforeach; ?>
         </nav>
+        <?php endif; ?>
         <?php if ($count): ?>
         <div class="sheet">
             <div class="sheet__head">
