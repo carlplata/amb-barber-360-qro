@@ -37,9 +37,4 @@ return [
             '1X3zhrjRKahAEwkgYTJjXiYqJpIxhXo-Z',
         ],
     ],
-    [
-        'slug'   => 'textura',
-        'title'  => 'Avanzado Textura',
-        'videos' => [],
-    ],
 ];
