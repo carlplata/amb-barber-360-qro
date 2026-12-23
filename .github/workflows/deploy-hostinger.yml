@@ -25,6 +25,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Agregar la zona de alumnos (Curso Amos, PHP)
+        run: |
+          mkdir -p dist/cursoamos
+          cp cursoamos/.htaccess cursoamos/index.php cursoamos/config.php cursoamos/videos.php \
+             cursoamos/styles.css cursoamos/tokens.css cursoamos/base.css cursoamos/app.js dist/cursoamos/
       - name: Publicar dist en la rama hostinger
         run: |
           cd dist

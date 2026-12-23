@@ -1,0 +1,15 @@
+# Curso Amos (zona privada de alumnos). Generado desde el repo: no editar en el servidor.
+Options -Indexes
+DirectoryIndex index.php
+
+# Solo index.php y los recursos públicos (CSS, JS) se sirven; config y datos no.
+<FilesMatch "^(config|videos|lib)\.php$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+</IfModule>
