@@ -18,6 +18,8 @@ export interface SiteRoute {
   Component: ComponentType;
   /** Prioridad en sitemap.xml */
   priority: number;
+  /** Página con noindex: se prerenderiza pero no va al sitemap */
+  noindex?: boolean;
 }
 
 export const routes: SiteRoute[] = [
@@ -28,5 +30,5 @@ export const routes: SiteRoute[] = [
   { path: "/guias/cuanto-cuesta-un-curso-de-barberia-en-queretaro", Component: CuantoCuestaCurso, priority: 0.7 },
   { path: "/guias/cuanto-gana-un-barbero-en-queretaro", Component: CuantoGanaBarbero, priority: 0.7 },
   { path: "/guias/como-abrir-una-barberia-en-queretaro", Component: ComoAbrirBarberia, priority: 0.7 },
-  { path: "/aviso-de-privacidad", Component: PrivacyNotice, priority: 0.2 },
+  { path: "/aviso-de-privacidad", Component: PrivacyNotice, priority: 0.2, noindex: true },
 ];

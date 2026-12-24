@@ -31,14 +31,15 @@ fs.writeFileSync(path.join(dist, "404.html"), page("/404"));
 console.log("  prerender /404.html");
 
 const today = new Date().toISOString().slice(0, 10);
+const indexable = routes.filter((r) => !r.noindex);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes
+${indexable
   .map((r) => `  <url><loc>${SITE}${r.path}</loc><lastmod>${today}</lastmod><priority>${r.priority.toFixed(1)}</priority></url>`)
   .join("\n")}
 </urlset>
 `;
 fs.writeFileSync(path.join(dist, "sitemap.xml"), sitemap);
-console.log(`  sitemap.xml (${routes.length} URLs)`);
+console.log(`  sitemap.xml (${indexable.length} URLs)`);
 
 fs.rmSync(path.join(root, "dist-ssr"), { recursive: true, force: true });
